@@ -1,5 +1,6 @@
 /**
- * Al Rayyan - What Client Say About Us Testimonials Slider
+ * Al Rayyan - Center-Focused Infinite Peek Testimonials Carousel
+ * Keeps one active testimonial card centered with elevated shadow while neighbor cards peek on left & right.
  */
 (function () {
   "use strict";
@@ -7,69 +8,146 @@
   document.addEventListener("DOMContentLoaded", initTestimonialsSlider);
 
   function initTestimonialsSlider() {
-    var slider = document.querySelector("#testiSlider");
-    var track = document.querySelector("#testiTrack");
-    var prevBtn = document.querySelector("#testiPrevBtn");
-    var nextBtn = document.querySelector("#testiNextBtn");
+    var slider = document.getElementById("testiSlider");
+    var track = document.getElementById("testiTrack");
+    var prevBtn = document.getElementById("testiPrevBtn");
+    var nextBtn = document.getElementById("testiNextBtn");
 
     if (!slider || !track || !prevBtn || !nextBtn) return;
 
-    var slides = Array.prototype.slice.call(track.querySelectorAll(".testimonials-slide"));
-    var totalSlides = slides.length;
-    var currentIndex = 0;
-    var isTransitioning = false;
+    var originals = Array.prototype.slice.call(track.querySelectorAll(".testimonial-card"));
+    var realCount = originals.length;
+    if (realCount < 2) return;
 
-    function goToSlide(index) {
-      if (isTransitioning) return;
-      isTransitioning = true;
+    var CLONES = Math.min(2, realCount);
 
-      if (index < 0) {
-        currentIndex = totalSlides - 1;
-      } else if (index >= totalSlides) {
-        currentIndex = 0;
-      } else {
-        currentIndex = index;
-      }
-
-      track.style.transform = "translateX(-" + (currentIndex * 100) + "%)";
-
-      slides.forEach(function (slide, i) {
-        slide.setAttribute("aria-hidden", String(i !== currentIndex));
-      });
-
-      prevBtn.setAttribute("aria-label", "Go to testimonial slide " + (currentIndex === 0 ? totalSlides : currentIndex));
-      nextBtn.setAttribute("aria-label", "Go to testimonial slide " + (currentIndex + 2 > totalSlides ? 1 : currentIndex + 2));
-
-      setTimeout(function () {
-        isTransitioning = false;
-      }, 500);
+    // Prepend trailing clones and append leading clones so both sides always peek
+    for (var i = realCount - 1; i >= realCount - CLONES; i--) {
+      var preClone = originals[i].cloneNode(true);
+      preClone.classList.remove("is-active");
+      preClone.setAttribute("aria-hidden", "true");
+      track.insertBefore(preClone, track.firstChild);
     }
 
+    for (var j = 0; j < CLONES; j++) {
+      var postClone = originals[j].cloneNode(true);
+      postClone.classList.remove("is-active");
+      postClone.setAttribute("aria-hidden", "true");
+      track.appendChild(postClone);
+    }
+
+    var allCards = Array.prototype.slice.call(track.querySelectorAll(".testimonial-card"));
+    var domIndex = CLONES;
+    var isTransitioning = false;
+    var transitionTimer = null;
+
+    function updateActiveCard(idx) {
+      allCards.forEach(function (card, i) {
+        card.classList.toggle("is-active", i === idx);
+      });
+    }
+
+    function applyPosition(idx, instant) {
+      var card = allCards[idx];
+      if (!card) return;
+
+      if (instant) {
+        track.classList.add("no-transition");
+      } else {
+        track.classList.remove("no-transition");
+      }
+
+      var wrapWidth = slider.clientWidth;
+      var offsetX = wrapWidth / 2 - (card.offsetLeft + card.offsetWidth / 2);
+      track.style.transform = "translate3d(" + offsetX + "px, 0, 0)";
+      updateActiveCard(idx);
+
+      if (instant) {
+        void track.offsetWidth;
+        track.classList.remove("no-transition");
+      }
+    }
+
+    function normalizeIfCloned() {
+      var wrapped = false;
+      if (domIndex < CLONES) {
+        domIndex += realCount;
+        wrapped = true;
+      } else if (domIndex >= CLONES + realCount) {
+        domIndex -= realCount;
+        wrapped = true;
+      }
+      if (wrapped) {
+        applyPosition(domIndex, true);
+      }
+      isTransitioning = false;
+    }
+
+    function goToDom(nextDomIdx) {
+      if (isTransitioning) return;
+      isTransitioning = true;
+      domIndex = nextDomIdx;
+      applyPosition(domIndex, false);
+
+      clearTimeout(transitionTimer);
+      transitionTimer = setTimeout(normalizeIfCloned, 620);
+    }
+
+    track.addEventListener("transitionend", function (e) {
+      if (e.target === track && e.propertyName === "transform") {
+        clearTimeout(transitionTimer);
+        normalizeIfCloned();
+      }
+    });
+
     prevBtn.addEventListener("click", function () {
-      goToSlide(currentIndex - 1);
+      goToDom(domIndex - 1);
     });
 
     nextBtn.addEventListener("click", function () {
-      goToSlide(currentIndex + 1);
+      goToDom(domIndex + 1);
     });
 
-    // Touch Swipe
-    var touchStartX = 0;
-    var touchEndX = 0;
+    // Clicking a peeking side card centers it smoothly
+    track.addEventListener("click", function (e) {
+      var clickedCard = e.target.closest(".testimonial-card");
+      if (!clickedCard) return;
+      var idx = allCards.indexOf(clickedCard);
+      if (idx > -1 && idx !== domIndex) {
+        goToDom(idx);
+      }
+    });
 
+    // Touch swipe support
+    var touchStartX = 0;
     slider.addEventListener("touchstart", function (e) {
       touchStartX = e.changedTouches[0].screenX;
     }, { passive: true });
 
     slider.addEventListener("touchend", function (e) {
-      touchEndX = e.changedTouches[0].screenX;
-      var diff = touchStartX - touchEndX;
+      var diff = touchStartX - e.changedTouches[0].screenX;
       if (Math.abs(diff) > 40) {
-        if (diff > 0) goToSlide(currentIndex + 1);
-        else goToSlide(currentIndex - 1);
+        goToDom(diff > 0 ? domIndex + 1 : domIndex - 1);
       }
     }, { passive: true });
 
-    goToSlide(0);
+    // Keyboard navigation
+    slider.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") {
+        goToDom(domIndex - 1);
+      } else if (e.key === "ArrowRight") {
+        goToDom(domIndex + 1);
+      }
+    });
+
+    window.addEventListener("resize", function () {
+      applyPosition(domIndex, true);
+    });
+
+    window.addEventListener("load", function () {
+      applyPosition(domIndex, true);
+    });
+
+    applyPosition(domIndex, true);
   }
 })();

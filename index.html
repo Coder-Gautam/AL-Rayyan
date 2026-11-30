@@ -6,108 +6,250 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Al Rayyan Energy & Industrial Solutions</title>
 
-  <!-- Google Fonts: Bebas Neue (Major Headings) & Outfit (Small Headings and Body) -->
+  <!-- Google Fonts: Montserrat (Headings) & Inter (Paragraphs, Buttons & Navigation) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap"
     rel="stylesheet">
 
   <!-- AOS (Animate On Scroll) -->
   <link rel="stylesheet" href="css/aos.css">
 
   <!-- Master Stylesheet (Strict Palette & Figma Aligned) -->
-  <link rel="stylesheet" href="css/main.css?v=3.1">
+  <link rel="stylesheet" href="css/main.css?v=4.0">
 </head>
 
 <body>
 
-  <!-- ==================== HEADER (EXACT FIGMA) ==================== -->
-  <header class="site-header">
-    <div class="site-container header-inner">
+  <!-- ==================== HEADER (NEW FIGMA OVERLAY HEADER) ==================== -->
+  <header class="hero-header" id="siteHeader">
+    <div class="site-container container-1140 hero-header-inner">
 
-      <!-- Left Group: Logo + Navigation + Search (Exact Figma Gaps) -->
-      <div class="header-left-group">
-        <a href="index.html" class="header-brand" aria-label="Al Rayyan Home">
+      <!-- Top-Right Utility Box -->
+      <div class="hero-utility-row">
+        <div class="hero-utility-box">
+          <button type="button" class="hero-utility-btn" id="heroLangBtn" aria-label="Switch Language">
+            LANGUAGE
+          </button>
+          <a href="#blogs" class="hero-utility-link">BLOGS</a>
+          <a href="contact.html" class="hero-utility-link">CONTACT US</a>
+          <button type="button" class="hero-search-toggle" id="heroSearchToggle" aria-label="Toggle search"
+            aria-expanded="false" aria-controls="heroSearchBar">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="hero-search-bar" id="heroSearchBar" aria-hidden="true">
+          <input type="search" id="heroSearchInput" placeholder="Search products or services..."
+            aria-label="Search site">
+          <button type="button" class="hero-search-close" id="heroSearchClose"
+            aria-label="Close search">&times;</button>
+        </div>
+      </div>
+
+      <!-- Main Header Row: Logo Left + Navigation Right -->
+      <div class="hero-nav-row">
+        <a href="index.html" class="hero-brand" aria-label="Al Rayyan Home">
           <img src="assets/images/global/header-logo.png" alt="Al Rayyan Energy and Industrial Solutions">
         </a>
 
-        <nav class="header-nav" aria-label="Main Navigation">
-          <ul>
-            <li class="nav-item active">
-              <a href="#about" class="nav-link">About</a>
-            </li>
-            <li class="nav-item">
-              <a href="products.html" class="nav-link highlight">Products</a>
-            </li>
-            <li class="nav-item">
-              <a href="#clients" class="nav-link">Our Clients</a>
-            </li>
-            <li class="nav-item">
-              <a href="#partners" class="nav-link">Our Partners</a>
-            </li>
-            <li class="nav-item">
-              <a href="#blogs" class="nav-link">Blogs</a>
-            </li>
+        <nav class="hero-nav" aria-label="Main Navigation">
+          <ul class="hero-nav-list">
+            <li><a href="#about" class="hero-nav-link">ABOUT</a></li>
+            <li><a href="products.html" class="hero-nav-link">PRODUCTS</a></li>
+            <li><a href="#clients" class="hero-nav-link">OUR CLIENTS</a></li>
+            <li><a href="#partners" class="hero-nav-link">OUR PARTNERS</a></li>
+            <li><a href="contact.html" class="hero-nav-link">QUOTE</a></li>
           </ul>
         </nav>
 
-        <div class="header-search">
-          <input type="text" placeholder="Search" aria-label="Search">
-          <span class="search-icon">
-            <img src="assets/images/global/search-svg.svg" alt="Search icon">
-          </span>
+        <button type="button" class="hero-burger" id="heroBurger" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="heroMobileMenu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="hero-mobile-menu" id="heroMobileMenu" aria-hidden="true">
+      <div class="site-container container-1140">
+        <ul class="hero-mobile-links">
+          <li><a href="#about">ABOUT</a></li>
+          <li><a href="products.html">PRODUCTS</a></li>
+          <li><a href="#clients">OUR CLIENTS</a></li>
+          <li><a href="#partners">OUR PARTNERS</a></li>
+          <li><a href="contact.html">QUOTE</a></li>
+          <li><a href="#blogs">BLOGS</a></li>
+          <li><a href="contact.html">CONTACT US</a></li>
+        </ul>
+        <div class="hero-mobile-utils">
+          <button type="button" class="hero-utility-btn" id="heroMobileLangBtn">LANGUAGE: EN</button>
         </div>
       </div>
-
-      <!-- Right Group: Flag + Buttons -->
-      <div class="header-right-group">
-        <div class="lang-selector" title="Language">
-          <img src="assets/images/global/flag-icon.png" alt="English flag">
-          <span>En</span>
-        </div>
-
-        <a href="#quote" class="btn-quote">Request a quote</a>
-        <a href="#contact" class="btn-contact">Contact us</a>
-      </div>
-
     </div>
   </header>
 
   <!-- ==================== MAIN CONTENT AREA ==================== -->
   <main>
-    <!-- HERO SLIDER SECTION (EXACT FIGMA REPLICA) -->
-    <section class="hero-slider-section" id="heroSlider" aria-label="Hero Slider">
-      <!-- Active Slide Layer -->
-      <div class="hero-active-slide-container" id="heroActiveSlide">
-        <!-- Rendered dynamically by hero-slider.js with full fallback initial content -->
-        <div class="hero-slide-layer">
-          <div class="hero-bg-wrapper">
-            <img src="assets/images/home/homepage_banner_img_1.png" alt="Hero Banner 01" class="hero-bg-img">
-            <div class="hero-left-vignette"></div>
+    <!-- HERO BANNER SLIDER SECTION (4 SLIDES - NEW FIGMA DESIGN) -->
+    <section class="hero-banner-section" id="heroBanner" aria-roledescription="carousel"
+      aria-label="Al Rayyan Featured Highlights">
+      <div class="hero-banner-slides" id="heroBannerSlides">
+
+        <!-- Slide 1 -->
+        <article class="hero-banner-slide is-active" data-slide-index="0" aria-hidden="false">
+          <div class="hero-banner-bg" aria-hidden="true">
+            <img src="assets/new-assets/Home/new-hero-bg.png" alt="" class="hero-banner-img" fetchpriority="high">
+            <div class="hero-banner-overlay"></div>
           </div>
-          <div class="site-container hero-content-container">
-            <div class="hero-content-box">
-              <h1 class="major-heading">YOUR TRUSTED<br>PARTNER FOR OIL &amp; GAS</h1>
-              <h3 class="sub-heading">EQUIPMENT IN UAE &amp; MENA</h3>
-              <p class="body-text">
-                Al Rayyan Energy &amp; Industrial Solutions LLC supplies critical engineering materials to the oil &amp;
-                gas, energy, and industrial sectors.
+          <div class="site-container container-1140 hero-banner-container">
+            <div class="hero-banner-content">
+              <h1 class="hero-banner-title" id="heroTitle">
+                YOUR TRUSTED PARTNER FOR<br>OIL &amp; GAS MATERIALS IN THE<br>UAE &amp; MENA
+              </h1>
+              <p class="hero-banner-subtitle">ENGINEERED SUPPLY FOR CRITICAL INDUSTRIES</p>
+              <p class="hero-banner-desc">
+                Supporting EPC contractors, operators and industrial clients across the UAE, GCC and wider MENA region,
+                from enquiry through delivery.
               </p>
-              <a href="#services" class="btn-navy-arrow">
-                <span>Explore our services</span>
-                <span class="btn-arrow-icon">
-                  <img src="assets/images/global/arrow-icon.svg" alt="Arrow">
-                </span>
-              </a>
+              <div class="hero-banner-actions">
+                <a href="products.html" class="hero-banner-cta">
+                  VIEW PRODUCT RANGE
+                </a>
+                <a href="contact.html" class="hero-banner-cta">
+                  REQUEST A QUOTE
+                </a>
+              </div>
             </div>
           </div>
-        </div>
+        </article>
+
+        <!-- Slide 2 -->
+        <article class="hero-banner-slide" data-slide-index="1" aria-hidden="true">
+          <div class="hero-banner-bg" aria-hidden="true">
+            <img src="assets/new-assets/Home/slide2.jpg" alt="" class="hero-banner-img" loading="eager">
+            <div class="hero-banner-overlay"></div>
+          </div>
+          <div class="site-container container-1140 hero-banner-container">
+            <div class="hero-banner-content">
+              <h2 class="hero-banner-title">
+                CRITICAL PIPING &amp; SPECIALTY<br>SOLUTIONS
+              </h2>
+              <p class="hero-banner-subtitle">ENGINEERED FOR EXTREME ENVIRONMENTS</p>
+              <p class="hero-banner-desc">
+                Supporting EPC contractors, operators and industrial clients across the UAE, GCC and wider MENA region,
+                from enquiry through delivery.
+              </p>
+              <div class="hero-banner-actions">
+                <a href="products.html" class="hero-banner-cta">
+                  VIEW PRODUCT RANGE
+                </a>
+                <a href="contact.html" class="hero-banner-cta">
+                  REQUEST A QUOTE
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 3 -->
+        <article class="hero-banner-slide" data-slide-index="2" aria-hidden="true">
+          <div class="hero-banner-bg" aria-hidden="true">
+            <img src="assets/new-assets/Home/slide3.jpg" alt="" class="hero-banner-img" loading="eager">
+            <div class="hero-banner-overlay"></div>
+          </div>
+          <div class="site-container container-1140 hero-banner-container">
+            <div class="hero-banner-content">
+              <h2 class="hero-banner-title">
+                SIX PRODUCT DISCIPLINES,<br>ONE SUPPLY PARTNER
+              </h2>
+              <p class="hero-banner-subtitle">FROM ENQUIRY AND DOCUMENTATION THROUGH TO SITE DELIVERY</p>
+              <p class="hero-banner-desc">
+                Supporting EPC contractors, operators and industrial clients across the UAE, GCC and wider MENA region,
+                from enquiry through delivery.
+              </p>
+              <div class="hero-banner-actions">
+                <a href="products.html" class="hero-banner-cta">
+                  VIEW PRODUCT RANGE
+                </a>
+                <a href="contact.html" class="hero-banner-cta">
+                  REQUEST A QUOTE
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 4 -->
+        <article class="hero-banner-slide" data-slide-index="3" aria-hidden="true">
+          <div class="hero-banner-bg" aria-hidden="true">
+            <img src="assets/new-assets/Home/slide4.jpg" alt="" class="hero-banner-img" loading="eager">
+            <div class="hero-banner-overlay"></div>
+          </div>
+          <div class="site-container container-1140 hero-banner-container">
+            <div class="hero-banner-content">
+              <h2 class="hero-banner-title">
+                SPECIFICATION, DOCUMENTATION<br>AND ON-TIME DELIVERY
+              </h2>
+              <p class="hero-banner-subtitle">COORDINATED ON EVERY ORDER</p>
+              <p class="hero-banner-desc">
+                Supporting EPC contractors, operators and industrial clients across the UAE, GCC and wider MENA region,
+                from enquiry through delivery.
+              </p>
+              <div class="hero-banner-actions">
+                <a href="products.html" class="hero-banner-cta">
+                  VIEW PRODUCT RANGE
+                </a>
+                <a href="contact.html" class="hero-banner-cta">
+                  REQUEST A QUOTE
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
       </div>
 
-      <!-- Right Side Vertical Clickable Preview Strips -->
-      <div class="hero-preview-strips-wrapper" id="heroPreviewStrips" aria-label="Slide Selector">
-        <!-- Populated dynamically by hero-slider.js with Banner 02 and Banner 03 -->
+      <!-- Slider Arrow Controls -->
+      <button type="button" class="hero-slider-arrow hero-slider-arrow--prev" id="heroPrevBtn"
+        aria-label="Previous slide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <button type="button" class="hero-slider-arrow hero-slider-arrow--next" id="heroNextBtn" aria-label="Next slide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+
+      <!-- Bottom Slide Indicators -->
+      <div class="hero-slider-dots" role="tablist" aria-label="Choose a hero slide">
+        <button type="button" class="hero-slider-dot is-active" role="tab" aria-selected="true"
+          aria-label="Slide 1 of 4" data-slide-to="0">
+          <span class="hero-slider-dot-fill"></span>
+        </button>
+        <button type="button" class="hero-slider-dot" role="tab" aria-selected="false" aria-label="Slide 2 of 4"
+          data-slide-to="1">
+          <span class="hero-slider-dot-fill"></span>
+        </button>
+        <button type="button" class="hero-slider-dot" role="tab" aria-selected="false" aria-label="Slide 3 of 4"
+          data-slide-to="2">
+          <span class="hero-slider-dot-fill"></span>
+        </button>
+        <button type="button" class="hero-slider-dot" role="tab" aria-selected="false" aria-label="Slide 4 of 4"
+          data-slide-to="3">
+          <span class="hero-slider-dot-fill"></span>
+        </button>
       </div>
     </section>
 
@@ -224,114 +366,139 @@
       </div>
     </section>
 
-    <!-- ==================== ABOUT US SECTION (EXACT FIGMA) ==================== -->
-    <section class="about-section section-py" id="about" aria-labelledby="aboutHeading">
-      <div class="site-container">
-        <div class="about-grid">
+    <!-- ==================== ABOUT US SECTION (NEW FIGMA DESIGN) ==================== -->
+    <section class="about-intro-section" id="about" aria-labelledby="aboutHeading">
+      <div class="site-container container-1140">
+        <div class="about-intro-inner" data-aos="fade-up">
+          <h2 class="about-intro-title" id="aboutHeading">ABOUT US</h2>
 
-          <!-- Left Content & Metrics Area -->
-          <div class="about-main-area">
+          <div class="about-intro-copy">
+            <p>
+              Al Rayyan Energy &amp; Industrial Solutions LLC was established with one clear purpose to give EPC
+              contractors and major energy operators in the UAE and MENA region a supply partner they can actually rely
+              on one that understands the technical requirements, the project timelines, and the cost pressures that
+              define this industry.
+            </p>
+            <p>
+              Operating from Abu Dhabi's industrial hub, we specialize in supporting EPC contractors and end users...
+            </p>
+          </div>
 
-            <!-- Top Row: Logo Cards + Narrative Content -->
-            <div class="about-top-row">
+          <a href="#why-choose-us" class="btn-outline-rect">LEARN MORE</a>
+        </div>
+      </div>
+    </section>
 
-              <!-- 3 Logo Cards Stack -->
-              <div class="about-logos-stack" aria-label="Key Partners and Clients">
-                <div class="about-logo-card" data-aos="fade-up" data-aos-delay="50">
-                  <img src="assets/images/home/TAAM.png" alt="TAAM Engineering Co." class="about-partner-logo">
+    <!-- ==================== STATS COUNTER BAND (NEW FIGMA DESIGN) ==================== -->
+    <section class="stats-band-section" id="statsBand" aria-label="Company Coverage Figures">
+      <div class="stats-band-overlay" aria-hidden="true"></div>
+      <div class="site-container container-1140 stats-band-container">
+        <div class="stats-band-grid">
+          <div class="stats-band-item" data-aos="fade-up" data-aos-delay="0">
+            <span class="stats-band-number" data-counter="6">6</span>
+            <span class="stats-band-label">PRODUCT DISCIPLINES</span>
+          </div>
+          <div class="stats-band-item" data-aos="fade-up" data-aos-delay="100">
+            <span class="stats-band-number" data-counter="40">40</span>
+            <span class="stats-band-label">PRODUCT LINES CATALOGUED</span>
+          </div>
+          <div class="stats-band-item" data-aos="fade-up" data-aos-delay="200">
+            <span class="stats-band-number" data-counter="6">6</span>
+            <span class="stats-band-label">SECTORS SERVED</span>
+          </div>
+          <div class="stats-band-item" data-aos="fade-up" data-aos-delay="300">
+            <span class="stats-band-number" data-counter="3">3</span>
+            <span class="stats-band-label">MARKETS: UAE, GCC, MENA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== OUR SERVICES 3D PAIRED CAROUSEL (NEW FIGMA DESIGN) ==================== -->
+    <section class="services-3d-section" id="services" aria-labelledby="servicesHeading">
+      <div class="site-container container-1140">
+
+        <!-- Centered Header Matching New About Us Design -->
+        <div class="services-3d-header" data-aos="fade-up">
+          <h2 class="services-3d-title" id="servicesHeading">OUR SERVICES</h2>
+          <p class="services-3d-desc">
+            Al Rayyan Energy &amp; Industrial Solutions LLC delivers comprehensive piping, valve, electrical,
+            instrumentation, structural steel, and MRO supply solutions engineered for UAE and MENA projects.
+          </p>
+        </div>
+
+        <!-- 2-by-2 Paired 3D Product Carousel (12 Animated Items = 6 Pairs) -->
+        <div class="services-3d-carousel" id="services3dCarousel" role="region" aria-roledescription="carousel"
+          aria-label="Our Services 3D Product Showcase" tabindex="0" data-aos="fade-up" data-aos-delay="100">
+
+          <div class="services-3d-grid">
+
+            <!-- Left 3D Stage Card -->
+            <article class="svc-3d-card" id="svcSlotA">
+              <div class="svc-3d-stage">
+                <p class="svc-3d-hint">Drag to rotate</p>
+                <canvas class="svc-3d-canvas" aria-label="Interactive 3D product model 1. Drag to rotate."></canvas>
+                <div class="svc-3d-fallback" aria-hidden="true">3D preview unavailable in this browser.</div>
+                <div class="svc-3d-cap in">
+                  <h3 class="svc-3d-name">Seamless &amp; welded pipes</h3>
+                  <p class="svc-3d-cat">Piping bulk materials</p>
+                  <a href="products.html" class="svc-3d-link">
+                    <span>VIEW PRODUCT</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
                 </div>
-                <div class="about-logo-card" data-aos="fade-up" data-aos-delay="100">
-                  <img src="assets/images/home/UU_wasco.png" alt="Wasco" class="about-partner-logo">
-                </div>
-                <div class="about-logo-card" data-aos="fade-up" data-aos-delay="150">
-                  <img src="assets/images/home/lamprell.png" alt="Lamprell" class="about-partner-logo">
-                </div>
               </div>
+            </article>
 
-              <!-- Text Content Column -->
-              <div class="about-text-content" data-aos="fade-up" data-aos-delay="100">
-                <span class="sub-heading text-teal">ABOUT US</span>
-                <h2 class="main-heading" id="aboutHeading">
-                  BUILT FOR THE<br>
-                  DEMANDS OF THE<br>
-                  ENERGY SECTOR
-                </h2>
-
-                <div class="about-paragraphs">
-                  <p class="body-text">
-                    Al Rayyan Energy &amp; Industrial Solutions LLC was established with one clear purpose to give EPC
-                    contractors and major energy operators in the UAE and MENA region a supply partner they can actually
-                    rely on one that understands the technical requirements, the project timelines, and the cost
-                    pressures that define this industry.
-                  </p>
-                  <p class="body-text">
-                    Operating from Abu Dhabi's industrial hub, we specialize in supporting EPC contractors and end users
-                    like ADNOC , SNOC ,TAQA etc with reliable sourving, technical coordination, and timely delivery of
-                    critical materials.
-                  </p>
-                  <p class="body-text">
-                    With strong industry experience and a network of global manufacturers, our aim is to be a trusted
-                    partner for efficient and cost-effective supply chain solutions across the UAE and MENA region.
-                  </p>
-                  <p class="body-text">
-                    Through a network of vetted global manufacturers and a team with hands-on sector experience, we
-                    provide more than just product supply. We offer technical coordination, proactive sourving, and the
-                    kind of delivery consistency that keeps projects on schedule.
-                  </p>
+            <!-- Right 3D Stage Card -->
+            <article class="svc-3d-card" id="svcSlotB">
+              <div class="svc-3d-stage">
+                <p class="svc-3d-hint">Drag to rotate</p>
+                <canvas class="svc-3d-canvas" aria-label="Interactive 3D product model 2. Drag to rotate."></canvas>
+                <div class="svc-3d-fallback" aria-hidden="true">3D preview unavailable in this browser.</div>
+                <div class="svc-3d-cap in">
+                  <h3 class="svc-3d-name">Gate valves</h3>
+                  <p class="svc-3d-cat">Manual, actuated &amp; control valves</p>
+                  <a href="products.html" class="svc-3d-link">
+                    <span>VIEW PRODUCT</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
                 </div>
               </div>
-
-            </div>
-
-            <!-- Bottom Row: 4 Metric Counters -->
-            <div class="about-stats-grid">
-
-              <div class="about-stat-item" data-aos="fade-up" data-aos-delay="50">
-                <span class="stat-number" data-counter="15" data-suffix="+ Years">15+ Years</span>
-                <span class="stat-label">HEADQUARTERED<br>IN ABU DHABI</span>
-              </div>
-
-              <div class="about-stat-item" data-aos="fade-up" data-aos-delay="100">
-                <span class="stat-number" data-counter="500" data-suffix="+">500+</span>
-                <span class="stat-label">REGIONAL<br>REACH</span>
-              </div>
-
-              <div class="about-stat-item" data-aos="fade-up" data-aos-delay="150">
-                <span class="stat-number" data-counter="50" data-suffix="+">50+</span>
-                <span class="stat-label">COMPREHENSIVE<br>SERVICE</span>
-              </div>
-
-              <div class="about-stat-item" data-aos="fade-up" data-aos-delay="200">
-                <span class="stat-number" data-counter-dual="24/7">24/7</span>
-                <span class="stat-label">TIER-1<br>MANUFACTURERS</span>
-              </div>
-
-            </div>
+            </article>
 
           </div>
 
-          <!-- Right Column: Vertical Experience Card -->
-          <div class="about-card-banner">
+          <!-- Pair Carousel Navigation Bar -->
+          <div class="services-3d-controls">
+            <button type="button" class="svc-3d-arrow" id="svcPrevBtn" aria-label="Previous product pair">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
 
-            <div class="about-card-image-wrap">
-              <img src="assets/images/home/about-us-sec-img.png" alt="15+ Years of Experience" class="about-card-img">
-              <canvas class="cea-liquid-canvas" data-engine="three.js r149" width="595" height="396" aria-hidden="true"></canvas>
-              <div class="about-card-experience-badge">
-                <span class="badge-years" data-counter="15" data-suffix="+">15+</span>
-                <span class="badge-label">YEARS OF EXPERIENCE</span>
-              </div>
+            <div class="svc-pair-dots" id="svcPairDots" role="tablist" aria-label="Product pairs">
+              <button type="button" class="svc-pair-dot is-active" data-pair="0" role="tab" aria-selected="true"
+                aria-label="Items 01 and 02"></button>
+              <button type="button" class="svc-pair-dot" data-pair="1" role="tab" aria-selected="false"
+                aria-label="Items 03 and 04"></button>
+              <button type="button" class="svc-pair-dot" data-pair="2" role="tab" aria-selected="false"
+                aria-label="Items 05 and 06"></button>
+              <button type="button" class="svc-pair-dot" data-pair="3" role="tab" aria-selected="false"
+                aria-label="Items 07 and 08"></button>
+              <button type="button" class="svc-pair-dot" data-pair="4" role="tab" aria-selected="false"
+                aria-label="Items 09 and 10"></button>
+              <button type="button" class="svc-pair-dot" data-pair="5" role="tab" aria-selected="false"
+                aria-label="Items 11 and 12"></button>
             </div>
 
-            <div class="about-card-bottom-bar">
-              <div class="about-card-brand">
-                <img src="assets/images/global/footer-logo.png" alt="Al Rayyan Logo" class="about-card-logo">
-              </div>
-              <span class="about-card-divider" aria-hidden="true"></span>
-              <div class="about-card-founded">
-                FOUNDED IN: <span class="text-lime">2011</span>
-              </div>
-            </div>
-
+            <button type="button" class="svc-3d-arrow" id="svcNextBtn" aria-label="Next product pair">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
           </div>
 
         </div>
@@ -342,7 +509,6 @@
     <section class="scene flange-section" id="scene" aria-labelledby="h-flange">
       <div class="pin">
         <div class="scene-head">
-          <span class="sub-heading text-teal">OUR PRODUCT</span>
           <h2 class="main-heading" id="h-flange">ONE JOINT. FOUR OF OUR PRODUCT LINES.</h2>
           <p class="lede">Scroll to put a flanged joint together. Every part in it is something we supply.</p>
         </div>
@@ -461,198 +627,35 @@
       </div>
     </section>
 
-    <!-- ==================== OUR SERVICES SECTION (EXACT FIGMA REPLICA) ==================== -->
-    <section class="services-showcase-section" id="services" aria-labelledby="servicesHeading">
-      <div class="services-wrapper">
-
-        <!-- Left Static Container -->
-        <div class="services-static-col" data-aos="fade-up">
-          <div class="services-static-inner">
-            <div class="services-static-header">
-              <span class="sub-heading services-subheading text-white">OUR SERVICES</span>
-              <h2 class="main-heading services-main-heading text-white" id="servicesHeading">
-                MARKET<br>
-                SOLUTIONS WE<br>
-                PROVIDE
-              </h2>
-              <p class="body-text services-desc text-white">
-                Al Rayyan Energy &amp; Industrial Solutions LLC was established with one clear purpose
-              </p>
-            </div>
-
-            <!-- Slider Navigation Buttons -->
-            <div class="services-nav-controls">
-              <button type="button" class="services-slider-btn" id="servicesPrevBtn" aria-label="Previous Slide">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="19" y1="12" x2="5" y2="12"></line>
-                  <polyline points="12 19 5 12 12 5"></polyline>
-                </svg>
-              </button>
-              <button type="button" class="services-slider-btn" id="servicesNextBtn" aria-label="Next Slide">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Slider Container -->
-        <div class="services-slider-col" id="servicesSlider" role="region" aria-roledescription="carousel"
-          aria-label="Our Services Slider" tabindex="0" data-aos="fade-up" data-aos-delay="100">
-          <div class="services-slider-track" id="servicesTrack">
-
-            <!-- Slide 1 (4 Cards: 2x2 Grid) -->
-            <div class="services-slide" role="group" aria-roledescription="slide" aria-label="1 of 2">
-
-              <!-- Card 1: Pipes (Navy) -->
-              <div class="service-card theme-navy">
-                <div class="service-card-content">
-                  <div class="service-card-icon">
-                    <img src="assets/images/global/services-icons/pipes.svg" alt="Pipes Icon" width="46" height="46">
-                  </div>
-                  <h3 class="service-card-title">PIPES (SEAMLESS &amp; WELDED)</h3>
-                  <p class="service-card-desc">
-                    High-grade seamless and welded piping solutions engineered for high-pressure, corrosive energy environments.
-                  </p>
-                  <a href="#services" class="service-card-link">READ MORE</a>
-                </div>
-              </div>
-
-              <!-- Card 2: Valves (Teal Photo) -->
-              <div class="service-card theme-teal-photo">
-                <div class="service-card-bg" aria-hidden="true"></div>
-                <div class="service-card-content">
-                  <div class="service-card-icon">
-                    <img src="assets/images/global/services-icons/valves.svg" alt="Valves Icon" width="46" height="46">
-                  </div>
-                  <h3 class="service-card-title">VALVES</h3>
-                  <p class="service-card-desc">
-                    Our industrial valves ensure precise flow control and safety across oil, gas, water, and chemical systems.
-                  </p>
-                  <a href="#services" class="service-card-link">READ MORE</a>
-                </div>
-              </div>
-
-              <!-- Card 3: Flanges (Teal Photo) -->
-              <div class="service-card theme-teal-photo">
-                <div class="service-card-bg" aria-hidden="true"></div>
-                <div class="service-card-content">
-                  <div class="service-card-icon">
-                    <img src="assets/images/global/services-icons/flanges.svg" alt="Flanges Icon" width="46" height="46">
-                  </div>
-                  <h3 class="service-card-title">FLANGES</h3>
-                  <p class="service-card-desc">
-                    Engineered high-performance forged and plate flanges designed for leak-proof, high-pressure pipeline connections.
-                  </p>
-                  <a href="#services" class="service-card-link">READ MORE</a>
-                </div>
-              </div>
-
-              <!-- Card 4: Fittings (Navy) -->
-              <div class="service-card theme-navy">
-                <div class="service-card-content">
-                  <div class="service-card-icon">
-                    <img src="assets/images/global/services-icons/fittings.svg" alt="Fittings Icon" width="46" height="46">
-                  </div>
-                  <h3 class="service-card-title">FITTINGS (BUTT WELD &amp; FORGED)</h3>
-                  <p class="service-card-desc">
-                    Precision butt weld and forged fittings delivering seamless transitions and structural pipeline integrity.
-                  </p>
-                  <a href="#services" class="service-card-link">READ MORE</a>
-                </div>
-              </div>
-
-            </div>
-
-            <!-- Slide 2 (4 Cards: 2x2 Grid) -->
-            <div class="services-slide" role="group" aria-roledescription="slide" aria-label="2 of 2"
-              aria-hidden="true">
-
-              <!-- Card 5: Gaskets & Sealing (Navy) -->
-              <div class="service-card theme-navy">
-                <div class="service-card-content">
-                  <div class="service-card-icon">
-                    <img src="assets/images/global/services-icons/gaskets.svg" alt="Gaskets Icon" width="46" height="46">
-                  </div>
-                  <h3 class="service-card-title">GASKETS &amp; SEALING SOLUTIONS</h3>
-                  <p class="service-card-desc">
-                    Premium industrial gaskets and sealing solutions engineered to withstand extreme pressures and thermal cycles.
-                  </p>
-                  <a href="#services" class="service-card-link">READ MORE</a>
-                </div>
-              </div>
-
-              <!-- Card 6: Stud Bolts & Fasteners (Teal Photo) -->
-              <div class="service-card theme-teal-photo">
-                <div class="service-card-bg" aria-hidden="true"></div>
-                <div class="service-card-content">
-                  <div class="service-card-icon">
-                    <img src="assets/images/global/services-icons/fasteners.svg" alt="Fasteners Icon" width="46" height="46">
-                  </div>
-                  <h3 class="service-card-title">STUD BOLTS &amp; FASTENERS</h3>
-                  <p class="service-card-desc">
-                    High-tensile, corrosion-resistant bolting solutions engineered for critical high-pressure and extreme temperature assemblies.
-                  </p>
-                  <a href="#services" class="service-card-link">READ MORE</a>
-                </div>
-              </div>
-
-              <!-- Card 7: Structural Steel (Teal Photo) -->
-              <div class="service-card theme-teal-photo">
-                <div class="service-card-bg" aria-hidden="true"></div>
-                <div class="service-card-content">
-                  <div class="service-card-icon">
-                    <img src="assets/images/global/services-icons/structural-steel.svg" alt="Structural Steel Icon" width="46" height="46">
-                  </div>
-                  <h3 class="service-card-title">STRUCTURAL STEEL &amp; SECTIONS</h3>
-                  <p class="service-card-desc">
-                    Comprehensive range of certified structural steel, beams, plates, and tubulars for heavy offshore and onshore construction.
-                  </p>
-                  <a href="#services" class="service-card-link">READ MORE</a>
-                </div>
-              </div>
-
-              <!-- Card 8: Equipment & Packages (Navy) -->
-              <div class="service-card theme-navy">
-                <div class="service-card-content">
-                  <div class="service-card-icon">
-                    <img src="assets/images/global/services-icons/equipment.svg" alt="Equipment Packages Icon" width="46" height="46">
-                  </div>
-                  <h3 class="service-card-title">EQUIPMENT &amp; PROCESS PACKAGES</h3>
-                  <p class="service-card-desc">
-                    Custom-engineered process packages, skid systems, and heavy industrial equipment for turnkey energy operations.
-                  </p>
-                  <a href="#services" class="service-card-link">READ MORE</a>
-                </div>
-              </div>
-
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ==================== BRANDS ASSOCIATE WITH US (CLIENTS LOGO CAROUSEL) ==================== -->
+    <!-- ==================== OUR CLIENTS (NEW FIGMA LOGO CAROUSEL) ==================== -->
     <section class="brands-section" id="clients" aria-labelledby="brandsHeading">
-      <div class="site-container">
+      <div class="site-container container-1140">
         <div class="brands-header" data-aos="fade-up">
-          <span class="sub-heading brands-subheading">TESTIMONIALS</span>
-          <h2 class="main-heading brands-main-heading" id="brandsHeading">BRANDS ASSOCIATE WITH US</h2>
+          <h2 class="brands-main-heading" id="brandsHeading">OUR CLIENTS</h2>
         </div>
       </div>
 
-      <div class="brands-carousel-wrapper" aria-label="Brand Partners Carousel" data-aos="fade-up" data-aos-delay="100">
+      <div class="brands-carousel-wrapper" aria-label="Our Clients Carousel" data-aos="fade-up" data-aos-delay="100">
         <div class="brands-carousel-track">
 
           <!-- Group 1 -->
           <div class="brands-carousel-group" aria-hidden="false">
             <div class="brand-logo-card">
+              <img src="assets/images/logos/saipem.png" alt="Saipem" loading="lazy">
+            </div>
+            <div class="brand-logo-card">
+              <img src="assets/images/logos/Mellitah_Oil.png" alt="Mellitah Oil &amp; Gas B.V" loading="lazy">
+            </div>
+            <div class="brand-logo-card">
+              <img src="assets/images/logos/akakos.png" alt="Akakos Oil Operations" loading="lazy">
+            </div>
+            <div class="brand-logo-card">
+              <img src="assets/images/logos/lamprell.png" alt="Lamprell" loading="lazy">
+            </div>
+            <div class="brand-logo-card">
+              <img src="assets/images/home/emkan-logo.png" alt="Emkan Engineering" loading="lazy">
+            </div>
+            <div class="brand-logo-card">
               <img src="assets/images/logos/W.png" alt="Wasco" loading="lazy">
             </div>
             <div class="brand-logo-card">
@@ -668,31 +671,19 @@
               <img src="assets/images/logos/lamprell.png" alt="Lamprell" loading="lazy">
             </div>
             <div class="brand-logo-card">
+              <img src="assets/images/home/emkan-logo.png" alt="Emkan Engineering" loading="lazy">
+            </div>
+            <div class="brand-logo-card">
               <img src="assets/images/logos/W.png" alt="Wasco" loading="lazy">
-            </div>
-            <div class="brand-logo-card">
-              <img src="assets/images/logos/saipem.png" alt="Saipem" loading="lazy">
-            </div>
-            <div class="brand-logo-card ">
-              <img src="assets/images/logos/Mellitah_Oil.png" alt="Mellitah Oil &amp; Gas B.V" loading="lazy">
-            </div>
-            <div class="brand-logo-card">
-              <img src="assets/images/logos/akakos.png" alt="Akakos Oil Operations" loading="lazy">
-            </div>
-            <div class="brand-logo-card">
-              <img src="assets/images/logos/lamprell.png" alt="Lamprell" loading="lazy">
             </div>
           </div>
 
           <!-- Group 2 (Duplicate for seamless infinite marquee loop) -->
           <div class="brands-carousel-group" aria-hidden="true">
             <div class="brand-logo-card">
-              <img src="assets/images/logos/W.png" alt="Wasco" loading="lazy">
-            </div>
-            <div class="brand-logo-card">
               <img src="assets/images/logos/saipem.png" alt="Saipem" loading="lazy">
             </div>
-            <div class="brand-logo-card ">
+            <div class="brand-logo-card">
               <img src="assets/images/logos/Mellitah_Oil.png" alt="Mellitah Oil &amp; Gas B.V" loading="lazy">
             </div>
             <div class="brand-logo-card">
@@ -702,12 +693,15 @@
               <img src="assets/images/logos/lamprell.png" alt="Lamprell" loading="lazy">
             </div>
             <div class="brand-logo-card">
+              <img src="assets/images/home/emkan-logo.png" alt="Emkan Engineering" loading="lazy">
+            </div>
+            <div class="brand-logo-card">
               <img src="assets/images/logos/W.png" alt="Wasco" loading="lazy">
             </div>
             <div class="brand-logo-card">
               <img src="assets/images/logos/saipem.png" alt="Saipem" loading="lazy">
             </div>
-            <div class="brand-logo-card ">
+            <div class="brand-logo-card">
               <img src="assets/images/logos/Mellitah_Oil.png" alt="Mellitah Oil &amp; Gas B.V" loading="lazy">
             </div>
             <div class="brand-logo-card">
@@ -715,6 +709,12 @@
             </div>
             <div class="brand-logo-card">
               <img src="assets/images/logos/lamprell.png" alt="Lamprell" loading="lazy">
+            </div>
+            <div class="brand-logo-card">
+              <img src="assets/images/home/emkan-logo.png" alt="Emkan Engineering" loading="lazy">
+            </div>
+            <div class="brand-logo-card">
+              <img src="assets/images/logos/W.png" alt="Wasco" loading="lazy">
             </div>
           </div>
 
@@ -722,283 +722,294 @@
       </div>
     </section>
 
-    <!-- ==================== WHY CHOOSE US / SUSTAINABLE FUTURE ==================== -->
-    <section class="why-us-section" id="why-choose-us" aria-labelledby="whyUsHeading"
-      style="background-image: url(./assets/images/home/why-choose-bg.png);">
+    <!-- ==================== WHY CHOOSE US (NEW FIGMA DESIGN) ==================== -->
+    <section class="why-choose-section" id="why-choose-us" aria-labelledby="whyUsHeading">
+      <div class="site-container container-1140">
+        <div class="why-choose-grid">
 
-      <!-- Left Bottom Subtle Industrial Skyline Graphic -->
-      <img src="assets/images/home/left-bottom-img.png" alt="" class="why-us-bg-left" aria-hidden="true" loading="lazy">
+          <!-- Left Content Column -->
+          <div class="why-choose-content" data-aos="fade-up">
+            <h2 class="why-choose-title" id="whyUsHeading">WHY CHOOSE US</h2>
 
-      <!-- Right Absolute Machine / Oil Rig Graphic (overlaps into section above) -->
-      <div class="why-us-machine-wrap" aria-hidden="true" data-aos="fade-up" data-aos-delay="150">
-        <img src="assets/images/home/machine.png" alt="Offshore Energy Rig" class="why-us-machine-img" loading="lazy">
+            <div class="why-choose-copy">
+              <p>
+                At Al Rayyan Energy &amp; Industrial Solutions LLC, we go beyond being just a supplier — we are your
+                trusted partner in oil and gas solutions. Choosing us means working with a team dedicated to your
+                project's success. With deep technical expertise,
+              </p>
+              <p>
+                industry experience, and a commitment to excellence, we consistently deliver high-quality pipes, valves,
+                flanges, fittings, and electrical accessories that meet global standards.
+              </p>
+            </div>
+
+            <ul class="why-choose-list">
+              <li>Complete Material Packages Under One Roof</li>
+              <li>Strict Compliance with Global Standards</li>
+              <li>End-to-End Quality &amp; Traceability</li>
+              <li>Dedicated Technical Expertise</li>
+            </ul>
+
+            <a href="#commitment" class="btn-outline-rect why-choose-btn">LEARN MORE</a>
+          </div>
+
+          <!-- Right Portrait Card -->
+          <div class="why-choose-card" data-aos="fade-up" data-aos-delay="100">
+            <img src="assets/new-assets/Home/why-choose-us.png" alt="Al Rayyan Industrial Facility"
+              class="why-choose-img" loading="lazy">
+            <div class="why-choose-card-bar">
+              <img src="assets/images/global/header-logo.png" alt="Al Rayyan" class="why-choose-card-logo">
+              <span class="why-choose-card-divider" aria-hidden="true"></span>
+              <span class="why-choose-card-founded">FOUNDED IN: 2011</span>
+            </div>
+          </div>
+
+        </div>
       </div>
+    </section>
 
-      <div class="site-container why-us-container">
-        <div class="why-us-content">
+    <!-- ==================== HOW WE WORK / PROCESS SCROLL SECTION ==================== -->
+    <section class="process-section" id="process" aria-labelledby="processHeading">
+      <div class="process-pin">
+        <div class="site-container container-1140">
 
-          <div class="why-us-header" data-aos="fade-up">
-            <span class="sub-heading why-us-subheading">WHY CHOOSE US</span>
-            <h2 class="main-heading why-us-main-heading" id="whyUsHeading">
-              INNOVATORS OF A<br>
-              SUSTAINABLE FUTURE
-            </h2>
-            <p class="body-text why-us-desc">
-              At Gasify Middle East Trading LLC, we go beyond being just a supplier — we are your trusted partner in oil
-              and gas solutions. Choosing us means working with a team dedicated to your project's success. With deep
-              technical expertise, industry experience, and a commitment to excellence, we consistently deliver
-              high-quality pipes, valves, flanges, fittings, and electrical accessories that meet global standards.
+          <div class="process-header">
+            <h2 class="process-title" id="processHeading">FROM ENQUIRY TO SITE.</h2>
+            <p class="process-desc">
+              We coordinate the technical, commercial and logistics work needed to get critical material delivered.
             </p>
           </div>
 
-          <!-- 6 Feature Items (2 Columns x 3 Rows) -->
-          <div class="why-us-features-grid">
-
-            <!-- Item 1 -->
-            <div class="why-us-feature-item" data-aos="fade-up" data-aos-delay="50">
-              <div class="feature-item-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-              </div>
-              <div class="feature-item-text">
-                <h3 class="feature-item-title">Proven Expertise:</h3>
-                <p class="feature-item-desc">Years of industry experience delivering pipes, valves, flanges, fittings,
-                  and electrical accessories for critical projects.</p>
-              </div>
+          <div class="process-steps-wrap">
+            <div class="process-line-track" aria-hidden="true">
+              <span class="process-line-fill" id="processLineFill"></span>
             </div>
 
-            <!-- Item 2 -->
-            <div class="why-us-feature-item" data-aos="fade-up" data-aos-delay="100">
-              <div class="feature-item-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-              </div>
-              <div class="feature-item-text">
-                <h3 class="feature-item-title">Proven Expertise:</h3>
-                <p class="feature-item-desc">Years of industry experience delivering pipes, valves, flanges, fittings,
-                  and electrical accessories for critical projects.</p>
-              </div>
-            </div>
+            <div class="process-grid">
 
-            <!-- Item 3 -->
-            <div class="why-us-feature-item" data-aos="fade-up" data-aos-delay="150">
-              <div class="feature-item-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-              </div>
-              <div class="feature-item-text">
-                <h3 class="feature-item-title">Proven Expertise:</h3>
-                <p class="feature-item-desc">Years of industry experience delivering pipes, valves, flanges, fittings,
-                  and electrical accessories for critical projects.</p>
-              </div>
-            </div>
+              <article class="process-step is-active" data-step="0">
+                <div class="process-dot">1</div>
+                <h3 class="process-step-title">REQUIREMENT REVIEW</h3>
+                <p class="process-step-desc">
+                  Scope understanding, specification review and clarification management.
+                </p>
+              </article>
 
-            <!-- Item 4 -->
-            <div class="why-us-feature-item" data-aos="fade-up" data-aos-delay="200">
-              <div class="feature-item-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-              </div>
-              <div class="feature-item-text">
-                <h3 class="feature-item-title">Proven Expertise:</h3>
-                <p class="feature-item-desc">Years of industry experience delivering pipes, valves, flanges, fittings,
-                  and electrical accessories for critical projects.</p>
-              </div>
-            </div>
+              <article class="process-step" data-step="1">
+                <div class="process-dot">2</div>
+                <h3 class="process-step-title">SOURCE AND ALIGN</h3>
+                <p class="process-step-desc">
+                  OEM identification, technical-commercial alignment and alternative evaluation.
+                </p>
+              </article>
 
-            <!-- Item 5 -->
-            <div class="why-us-feature-item" data-aos="fade-up" data-aos-delay="250">
-              <div class="feature-item-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-              </div>
-              <div class="feature-item-text">
-                <h3 class="feature-item-title">Proven Expertise:</h3>
-                <p class="feature-item-desc">Years of industry experience delivering pipes, valves, flanges, fittings,
-                  and electrical accessories for critical projects.</p>
-              </div>
-            </div>
+              <article class="process-step" data-step="2">
+                <div class="process-dot">3</div>
+                <h3 class="process-step-title">DOCUMENT AND EXPEDITE</h3>
+                <p class="process-step-desc">
+                  Submittals, compliance documents, production follow-up and inspection coordination.
+                </p>
+              </article>
 
-            <!-- Item 6 -->
-            <div class="why-us-feature-item" data-aos="fade-up" data-aos-delay="300">
-              <div class="feature-item-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-              </div>
-              <div class="feature-item-text">
-                <h3 class="feature-item-title">Proven Expertise:</h3>
-                <p class="feature-item-desc">Years of industry experience delivering pipes, valves, flanges, fittings,
-                  and electrical accessories for critical projects.</p>
-              </div>
-            </div>
+              <article class="process-step" data-step="3">
+                <div class="process-dot">4</div>
+                <h3 class="process-step-title">DELIVER AND SUPPORT</h3>
+                <p class="process-step-desc">
+                  Logistics, customs coordination, site delivery and post-order support.
+                </p>
+              </article>
 
+            </div>
           </div>
 
         </div>
       </div>
     </section>
 
-    <!-- ==================== COMMITMENT TO QUALITY, SAFETY & SUSTAINABLE GROWTH ==================== -->
+    <!-- ==================== COMMITMENT TO QUALITY, SAFETY & SUSTAINABLE GROWTH (NEW FIGMA) ==================== -->
     <section class="commitment-section" id="commitment" aria-labelledby="commitmentHeading">
-      <div class="commitment-card" data-aos="fade-up">
-        <h2 class="main-heading commitment-heading" id="commitmentHeading">
-          OUR COMMITMENT TO QUALITY, SAFETY &amp;<br>
-          SUSTAINABLE GROWTH
-        </h2>
-        
-        <p class="body-text commitment-intro">
-          At Gasify Middle East Trading LLC, we believe that true success in the oil &amp; gas industry is built on more than just supplying high-quality products. Our reputation as a trusted oil &amp; gas equipment supplier in the UAE and Middle East comes from our unwavering dedication to quality assurance, safety compliance, and sustainable business practices.
-        </p>
+      <div class="commitment-band">
+        <div class="site-container container-1140">
+          <div class="commitment-inner" data-aos="fade-up">
+            <h2 class="commitment-heading" id="commitmentHeading">
+              OUR COMMITMENT TO QUALITY,<br>
+              SAFETY &amp; SUSTAINABLE GROWTH
+            </h2>
 
-        <ul class="commitment-list">
-          <li class="commitment-list-item">
-            <span class="commitment-item-bold">Quality Assurance:</span> All our products—including pipes, valves, flanges, fittings, and electrical accessories—are sourced from certified manufacturers and comply with API, ASTM, ASME, and ISO standards.
-          </li>
-          <li class="commitment-list-item">
-            <span class="commitment-item-bold">Safety First:</span> We implement rigorous health, safety, and environmental (HSE) protocols to protect people, assets, and operations at every stage of the supply chain.
-          </li>
-          <li class="commitment-list-item">
-            <span class="commitment-item-bold">Sustainability Practices:</span> We are committed to reducing our environmental footprint through responsible sourcing, efficient logistics, and sustainable solutions that align with global energy transition goals.
-          </li>
-        </ul>
+            <p class="commitment-intro">
+              At Al Rayyan Energy &amp; Industrial Solutions LLC, we believe that true success in the oil &amp; gas
+              industry is built on more than just supplying high-quality products. Our reputation as a trusted oil
+              &amp; gas equipment supplier in the UAE and Middle East comes from our unwavering dedication to quality
+              assurance, safety compliance, and sustainable business practices.
+            </p>
 
-        <p class="body-text commitment-conclusion">
-          By integrating quality, safety, and sustainability, Gasify Middle East ensures reliable partnerships and long-term value for clients across the UAE, Dubai, Abu Dhabi, Saudi Arabia, Qatar, Oman, Kuwait, Africa, and beyond.
-        </p>
+            <p class="commitment-point">
+              <span aria-hidden="true">&bull;</span>
+              <strong>Quality Assurance:</strong> All our products&mdash;including pipes, valves, flanges, fittings, and
+              electrical accessories&mdash;are sourced from certified manufacturers and comply with API, ASTM, ASME, and
+              ISO standards.
+            </p>
 
-        <div class="commitment-cta">
-          <a href="#contact" class="btn-teal-arrow">
-            <span>WORK WITH US</span>
-            <span class="btn-arrow-box" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </span>
-          </a>
+            <a href="#process" class="hero-banner-cta commitment-btn">HOW WE WORK</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== WHAT CLIENT SAY ABOUT US (TESTIMONIALS SLIDER) ==================== -->
-    <section class="testimonials-section" id="testimonials" aria-labelledby="testiHeading">
-      <div class="site-container">
+    <!-- ==================== LEADERSHIP / CEO MESSAGE (NEW FIGMA DESIGN) ==================== -->
+    <section class="ceo-section" id="ceoMessage" aria-labelledby="ceoHeading">
+      <div class="site-container container-1140">
+        <div class="ceo-card" data-aos="fade-up">
+          <div class="ceo-grid">
 
+            <!-- Left Portrait Placeholder (Ready for CEO Photo) -->
+            <div class="ceo-portrait" aria-label="CEO Portrait Placeholder">
+              <div class="ceo-portrait-inner">
+                <span class="ceo-initials">MW</span>
+                <small class="ceo-photo-note">CEO photo to be added</small>
+              </div>
+            </div>
+
+            <!-- Right Content Column -->
+            <div class="ceo-content">
+              <span class="ceo-eyebrow">LEADERSHIP</span>
+              <h2 class="ceo-title" id="ceoHeading">A MESSAGE FROM OUR CEO</h2>
+
+              <p class="ceo-quote">
+                Every project we support depends on the right material arriving on time, with the right paperwork. That
+                is the job we set up Al Rayyan to do. Our team brings extensive experience across the UAE and GCC energy
+                sector, and we work as an extension of our clients' procurement teams: we review the specification, find
+                the right manufacturer, chase production and handle the documents until the material is on site. We stay
+                close to every order and follow it through, with the reach to source across six product disciplines. If
+                you have a requirement, we would like to hear about it.
+              </p>
+
+              <div class="ceo-sig">
+                <strong class="ceo-name">MR. MAYUR WADHWANI</strong>
+                <span class="ceo-role">Chief Executive Officer</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TESTIMONIALS (NEW FIGMA CENTER-PEEK SLIDER) ==================== -->
+    <section class="testimonials-section" id="testimonials" aria-labelledby="testiHeading">
+      <div class="site-container container-1140">
         <!-- Centered Header -->
         <div class="testimonials-header" data-aos="fade-up">
-          <span class="testimonials-subheading">TESTIMONIALS</span>
-          <h2 class="testimonials-main-heading" id="testiHeading">WHAT CLIENT SAY ABOUT US</h2>
+          <h2 class="testimonials-main-heading" id="testiHeading">TESTIMONIALS</h2>
           <p class="testimonials-desc">
-            Al Rayyan Energy &amp; Industrial Solutions LLC was established with one clear purpose to give EPC contractors and major energy operators.
+            Al Rayyan Energy &amp; Industrial Solutions LLC was established with one clear purpose to give EPC
+            contractors and major energy operators.
           </p>
         </div>
+      </div>
 
-        <!-- Slider Wrap -->
-        <div class="testimonials-slider-wrap" id="testiSlider" aria-roledescription="carousel" aria-label="Client Testimonials" data-aos="fade-up" data-aos-delay="100">
-          <div class="testimonials-track" id="testiTrack">
+      <!-- Full-Width Center-Peek Slider -->
+      <div class="testimonials-slider-wrap" id="testiSlider" role="region" aria-roledescription="carousel"
+        aria-label="Client Testimonials" tabindex="0" data-aos="fade-up" data-aos-delay="100">
+        <div class="testimonials-track" id="testiTrack">
 
-            <!-- Slide 1 (2 cards) -->
-            <div class="testimonials-slide" role="group" aria-roledescription="slide" aria-label="Slide 1 of 2">
-              <article class="testimonial-card">
-                <div class="testimonial-logo">
-                  <img src="assets/images/home/emkan-logo.png" alt="Emkan Engineering" width="168" height="52" loading="lazy">
-                </div>
-                <p class="testimonial-text">
-                  Al Rayyan Energy &amp; Industrial Solutions LLC was established with one clear purpose to give EPC contractors and major energy operators.
-                </p>
-              </article>
-
-              <article class="testimonial-card">
-                <div class="testimonial-logo">
-                  <img src="assets/images/home/emkan-logo.png" alt="Emkan Engineering" width="168" height="52" loading="lazy">
-                </div>
-                <p class="testimonial-text">
-                  Al Rayyan Energy &amp; Industrial Solutions LLC was established with one clear purpose to give EPC contractors and major energy operators.
-                </p>
-              </article>
+          <article class="testimonial-card is-active">
+            <div class="testimonial-logo">
+              <img src="assets/images/home/emkan-logo.png" alt="Emkan Engineering" width="168" height="54"
+                loading="lazy">
             </div>
+            <p class="testimonial-text">
+              Al Rayyan Energy &amp; Industrial Solutions LLC was established with one clear purpose to give EPC
+              contractors and major energy operators.
+            </p>
+          </article>
 
-            <!-- Slide 2 (2 cards) -->
-            <div class="testimonials-slide" role="group" aria-roledescription="slide" aria-label="Slide 2 of 2" aria-hidden="true">
-              <article class="testimonial-card">
-                <div class="testimonial-logo">
-                  <img src="assets/images/home/emkan-logo.png" alt="Emkan Engineering" width="168" height="52" loading="lazy">
-                </div>
-                <p class="testimonial-text">
-                  Al Rayyan Energy &amp; Industrial Solutions LLC was established with one clear purpose to give EPC contractors and major energy operators.
-                </p>
-              </article>
-
-              <article class="testimonial-card">
-                <div class="testimonial-logo">
-                  <img src="assets/images/home/emkan-logo.png" alt="Emkan Engineering" width="168" height="52" loading="lazy">
-                </div>
-                <p class="testimonial-text">
-                  Al Rayyan Energy &amp; Industrial Solutions LLC was established with one clear purpose to give EPC contractors and major energy operators.
-                </p>
-              </article>
+          <article class="testimonial-card">
+            <div class="testimonial-logo">
+              <img src="assets/images/home/emkan-logo.png" alt="Emkan Engineering" width="168" height="54"
+                loading="lazy">
             </div>
+            <p class="testimonial-text">
+              Al Rayyan Energy &amp; Industrial Solutions LLC was established with one clear purpose to give EPC
+              contractors and major energy operators.
+            </p>
+          </article>
 
-          </div>
+          <article class="testimonial-card">
+            <div class="testimonial-logo">
+              <img src="assets/images/home/emkan-logo.png" alt="Emkan Engineering" width="168" height="54"
+                loading="lazy">
+            </div>
+            <p class="testimonial-text">
+              Al Rayyan Energy &amp; Industrial Solutions LLC was established with one clear purpose to give EPC
+              contractors and major energy operators.
+            </p>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="testimonial-logo">
+              <img src="assets/images/home/emkan-logo.png" alt="Emkan Engineering" width="168" height="54"
+                loading="lazy">
+            </div>
+            <p class="testimonial-text">
+              Al Rayyan Energy &amp; Industrial Solutions LLC was established with one clear purpose to give EPC
+              contractors and major energy operators.
+            </p>
+          </article>
+
         </div>
+      </div>
 
-        <!-- Navigation Controls (Centered at bottom) -->
+      <!-- Navigation Controls (Centered at bottom) -->
+      <div class="site-container container-1140">
         <div class="testimonials-nav-controls">
-          <button type="button" class="testi-nav-btn" id="testiPrevBtn" aria-label="Previous testimonial slide">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <button type="button" class="testi-nav-btn" id="testiPrevBtn" aria-label="Previous testimonial">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="19" y1="12" x2="5" y2="12"></line>
               <polyline points="12 19 5 12 12 5"></polyline>
             </svg>
           </button>
-          <button type="button" class="testi-nav-btn" id="testiNextBtn" aria-label="Next testimonial slide">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <button type="button" class="testi-nav-btn" id="testiNextBtn" aria-label="Next testimonial">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
           </button>
         </div>
-
       </div>
     </section>
 
-    <!-- ==================== FAQ SECTION ==================== -->
-    <section class="faq-section" id="faq" aria-labelledby="faqHeading">
-      <div class="site-container faq-container">
+    <!-- ==================== FAQ SECTION (NEW FIGMA CENTERED ACCORDION) ==================== -->
+    <section class="faq-section faq-section--centered" id="faq" aria-labelledby="faqHeading">
+      <div class="site-container container-1140">
 
-        <!-- Left Column: Title + Subtitle -->
-        <div class="faq-left" data-aos="fade-up">
+        <!-- Centered Header -->
+        <div class="faq-header-centered" data-aos="fade-up">
           <h2 class="faq-title" id="faqHeading">FAQ’S</h2>
           <p class="faq-subtitle">
             Al Rayyan Energy &amp; Industrial Solutions LLC was established with one clear purpose
           </p>
         </div>
 
-        <!-- Right Column: Accordion List -->
-        <div class="faq-accordion-list" role="region" aria-label="Frequently Asked Questions" data-aos="fade-up" data-aos-delay="100">
+        <!-- Centered Accordion List -->
+        <div class="faq-accordion-list" role="region" aria-label="Frequently Asked Questions" data-aos="fade-up"
+          data-aos-delay="100">
 
           <!-- Item 1 (Closed) -->
           <div class="faq-item">
             <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faqAns1">
               <span class="faq-question">Why you should working with us?</span>
               <span class="faq-toggle-icon" aria-hidden="true">
-                <svg class="icon-plus" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5">
+                <svg class="icon-plus" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor"
+                  stroke-width="1.5">
                   <circle cx="14" cy="14" r="13" />
                   <line x1="14" y1="8" x2="14" y2="20" stroke-linecap="round" />
                   <line x1="8" y1="14" x2="20" y2="14" stroke-linecap="round" />
                 </svg>
-                <svg class="icon-minus" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5">
+                <svg class="icon-minus" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor"
+                  stroke-width="1.5">
                   <circle cx="14" cy="14" r="13" />
                   <line x1="8" y1="14" x2="20" y2="14" stroke-linecap="round" />
                 </svg>
@@ -1007,7 +1018,12 @@
             <div class="faq-body-wrap" id="faqAns1">
               <div class="faq-body-inner">
                 <p class="faq-answer">
-                  Al Rayyan Energy &amp; Industrial Solutions LLC was established with one clear purpose to give EPC contractors and major energy operators in the UAE and MENA region a supply partner they can actually rely on one that understands the technical requirements, Al Rayyan Energy &amp; Industrial Solutions LLC was established with one clear purpose to give EPC contractors and major energy operators in the UAE and MENA region a supply partner they can actually rely on one that understands the technical requirements.
+                  Al Rayyan Energy &amp; Industrial Solutions LLC was established with one clear purpose to give EPC
+                  contractors and major energy operators in the UAE and MENA region a supply partner they can actually
+                  rely on one that understands the technical requirements, Al Rayyan Energy &amp; Industrial Solutions
+                  LLC was established with one clear purpose to give EPC contractors and major energy operators in the
+                  UAE and MENA region a supply partner they can actually rely on one that understands the technical
+                  requirements.
                 </p>
               </div>
             </div>
@@ -1018,12 +1034,14 @@
             <button type="button" class="faq-btn" aria-expanded="true" aria-controls="faqAns2">
               <span class="faq-question">Why you should working with us?</span>
               <span class="faq-toggle-icon" aria-hidden="true">
-                <svg class="icon-plus" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5">
+                <svg class="icon-plus" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor"
+                  stroke-width="1.5">
                   <circle cx="14" cy="14" r="13" />
                   <line x1="14" y1="8" x2="14" y2="20" stroke-linecap="round" />
                   <line x1="8" y1="14" x2="20" y2="14" stroke-linecap="round" />
                 </svg>
-                <svg class="icon-minus" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5">
+                <svg class="icon-minus" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor"
+                  stroke-width="1.5">
                   <circle cx="14" cy="14" r="13" />
                   <line x1="8" y1="14" x2="20" y2="14" stroke-linecap="round" />
                 </svg>
@@ -1032,7 +1050,12 @@
             <div class="faq-body-wrap" id="faqAns2">
               <div class="faq-body-inner">
                 <p class="faq-answer">
-                  Al Rayyan Energy &amp; Industrial Solutions LLC was established with one clear purpose to give EPC contractors and major energy operators in the UAE and MENA region a supply partner they can actually rely on one that understands the technical requirements, Al Rayyan Energy &amp; Industrial Solutions LLC was established with one clear purpose to give EPC contractors and major energy operators in the UAE and MENA region a supply partner they can actually rely on one that understands the technical requirements.
+                  Al Rayyan Energy &amp; Industrial Solutions LLC was established with one clear purpose to give EPC
+                  contractors and major energy operators in the UAE and MENA region a supply partner they can actually
+                  rely on one that understands the technical requirements, Al Rayyan Energy &amp; Industrial Solutions
+                  LLC was established with one clear purpose to give EPC contractors and major energy operators in the
+                  UAE and MENA region a supply partner they can actually rely on one that understands the technical
+                  requirements.
                 </p>
               </div>
             </div>
@@ -1043,12 +1066,14 @@
             <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faqAns3">
               <span class="faq-question">Why you should working with us?</span>
               <span class="faq-toggle-icon" aria-hidden="true">
-                <svg class="icon-plus" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5">
+                <svg class="icon-plus" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor"
+                  stroke-width="1.5">
                   <circle cx="14" cy="14" r="13" />
                   <line x1="14" y1="8" x2="14" y2="20" stroke-linecap="round" />
                   <line x1="8" y1="14" x2="20" y2="14" stroke-linecap="round" />
                 </svg>
-                <svg class="icon-minus" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5">
+                <svg class="icon-minus" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor"
+                  stroke-width="1.5">
                   <circle cx="14" cy="14" r="13" />
                   <line x1="8" y1="14" x2="20" y2="14" stroke-linecap="round" />
                 </svg>
@@ -1057,7 +1082,12 @@
             <div class="faq-body-wrap" id="faqAns3">
               <div class="faq-body-inner">
                 <p class="faq-answer">
-                  Al Rayyan Energy &amp; Industrial Solutions LLC was established with one clear purpose to give EPC contractors and major energy operators in the UAE and MENA region a supply partner they can actually rely on one that understands the technical requirements, Al Rayyan Energy &amp; Industrial Solutions LLC was established with one clear purpose to give EPC contractors and major energy operators in the UAE and MENA region a supply partner they can actually rely on one that understands the technical requirements.
+                  Al Rayyan Energy &amp; Industrial Solutions LLC was established with one clear purpose to give EPC
+                  contractors and major energy operators in the UAE and MENA region a supply partner they can actually
+                  rely on one that understands the technical requirements, Al Rayyan Energy &amp; Industrial Solutions
+                  LLC was established with one clear purpose to give EPC contractors and major energy operators in the
+                  UAE and MENA region a supply partner they can actually rely on one that understands the technical
+                  requirements.
                 </p>
               </div>
             </div>
@@ -1068,12 +1098,14 @@
             <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faqAns4">
               <span class="faq-question">Why you should working with us?</span>
               <span class="faq-toggle-icon" aria-hidden="true">
-                <svg class="icon-plus" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5">
+                <svg class="icon-plus" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor"
+                  stroke-width="1.5">
                   <circle cx="14" cy="14" r="13" />
                   <line x1="14" y1="8" x2="14" y2="20" stroke-linecap="round" />
                   <line x1="8" y1="14" x2="20" y2="14" stroke-linecap="round" />
                 </svg>
-                <svg class="icon-minus" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5">
+                <svg class="icon-minus" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor"
+                  stroke-width="1.5">
                   <circle cx="14" cy="14" r="13" />
                   <line x1="8" y1="14" x2="20" y2="14" stroke-linecap="round" />
                 </svg>
@@ -1082,7 +1114,12 @@
             <div class="faq-body-wrap" id="faqAns4">
               <div class="faq-body-inner">
                 <p class="faq-answer">
-                  Al Rayyan Energy &amp; Industrial Solutions LLC was established with one clear purpose to give EPC contractors and major energy operators in the UAE and MENA region a supply partner they can actually rely on one that understands the technical requirements, Al Rayyan Energy &amp; Industrial Solutions LLC was established with one clear purpose to give EPC contractors and major energy operators in the UAE and MENA region a supply partner they can actually rely on one that understands the technical requirements.
+                  Al Rayyan Energy &amp; Industrial Solutions LLC was established with one clear purpose to give EPC
+                  contractors and major energy operators in the UAE and MENA region a supply partner they can actually
+                  rely on one that understands the technical requirements, Al Rayyan Energy &amp; Industrial Solutions
+                  LLC was established with one clear purpose to give EPC contractors and major energy operators in the
+                  UAE and MENA region a supply partner they can actually rely on one that understands the technical
+                  requirements.
                 </p>
               </div>
             </div>
@@ -1093,12 +1130,14 @@
             <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faqAns5">
               <span class="faq-question">Why you should working with us?</span>
               <span class="faq-toggle-icon" aria-hidden="true">
-                <svg class="icon-plus" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5">
+                <svg class="icon-plus" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor"
+                  stroke-width="1.5">
                   <circle cx="14" cy="14" r="13" />
                   <line x1="14" y1="8" x2="14" y2="20" stroke-linecap="round" />
                   <line x1="8" y1="14" x2="20" y2="14" stroke-linecap="round" />
                 </svg>
-                <svg class="icon-minus" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5">
+                <svg class="icon-minus" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor"
+                  stroke-width="1.5">
                   <circle cx="14" cy="14" r="13" />
                   <line x1="8" y1="14" x2="20" y2="14" stroke-linecap="round" />
                 </svg>
@@ -1107,7 +1146,12 @@
             <div class="faq-body-wrap" id="faqAns5">
               <div class="faq-body-inner">
                 <p class="faq-answer">
-                  Al Rayyan Energy &amp; Industrial Solutions LLC was established with one clear purpose to give EPC contractors and major energy operators in the UAE and MENA region a supply partner they can actually rely on one that understands the technical requirements, Al Rayyan Energy &amp; Industrial Solutions LLC was established with one clear purpose to give EPC contractors and major energy operators in the UAE and MENA region a supply partner they can actually rely on one that understands the technical requirements.
+                  Al Rayyan Energy &amp; Industrial Solutions LLC was established with one clear purpose to give EPC
+                  contractors and major energy operators in the UAE and MENA region a supply partner they can actually
+                  rely on one that understands the technical requirements, Al Rayyan Energy &amp; Industrial Solutions
+                  LLC was established with one clear purpose to give EPC contractors and major energy operators in the
+                  UAE and MENA region a supply partner they can actually rely on one that understands the technical
+                  requirements.
                 </p>
               </div>
             </div>
@@ -1117,174 +1161,66 @@
 
       </div>
     </section>
-
-    <!-- ==================== REQUEST A QUOTE (HOMEPAGE LAST SECTION) ==================== -->
-    <section class="quote-section" id="quote" aria-labelledby="quoteHeading">
-      <div id="contact" style="position: absolute; top: -90px; left: 0; width: 1px; height: 1px; pointer-events: none;" aria-hidden="true"></div>
-      <div class="site-container">
-        <div class="quote-wrapper">
-
-          <!-- Left Column: Worker Image -->
-          <div class="quote-img-box" data-aos="fade-up">
-            <img src="assets/images/global/form-img.png" alt="Al Rayyan Energy Solutions Specialist" width="455" height="520" loading="lazy">
-          </div>
-
-          <!-- Right Column: Form -->
-          <div class="quote-form-box" data-aos="fade-up" data-aos-delay="100">
-            <h2 class="quote-title" id="quoteHeading">REQUEST A QUOTE</h2>
-            <p class="quote-desc">
-              It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.
-            </p>
-
-            <form class="quote-form" id="quoteForm" action="#" method="POST" novalidate>
-              <div class="quote-form-grid">
-
-                <div class="form-group">
-                  <label for="fullName" class="sr-only">Full Name</label>
-                  <input type="text" id="fullName" name="fullName" class="quote-input" placeholder="Full Name" required autocomplete="name">
-                </div>
-
-                <div class="form-group">
-                  <label for="emailAddress" class="sr-only">Email</label>
-                  <input type="email" id="emailAddress" name="email" class="quote-input" placeholder="Email" required autocomplete="email">
-                </div>
-
-                <div class="form-group">
-                  <label for="mobileNumber" class="sr-only">Mobile Number</label>
-                  <input type="tel" id="mobileNumber" name="mobile" class="quote-input" placeholder="Mobile Number" required autocomplete="tel">
-                </div>
-
-                <div class="form-group">
-                  <label for="selectProduct" class="sr-only">Select Product</label>
-                  <select id="selectProduct" name="product" class="quote-input quote-select" required>
-                    <option value="" disabled selected hidden>Select Product</option>
-                    <option value="pipes-tubes">Pipes &amp; Tubes</option>
-                    <option value="valves-actuators">Valves &amp; Actuators</option>
-                    <option value="flanges-fittings">Flanges &amp; Fittings</option>
-                    <option value="gaskets-seals">Gaskets &amp; Seals</option>
-                    <option value="fasteners">Bolts &amp; Fasteners</option>
-                    <option value="structural-steel">Structural Steel</option>
-                    <option value="electrical-instrumentation">Electrical &amp; Instrumentation</option>
-                    <option value="drilling-equipment">Drilling &amp; Production Equipment</option>
-                  </select>
-                </div>
-
-                <div class="form-group full-width">
-                  <label for="requirementText" class="sr-only">Enter Your Requirement</label>
-                  <textarea id="requirementText" name="requirement" class="quote-input quote-textarea" rows="4" placeholder="Enter Your Requirement" required></textarea>
-                </div>
-
-              </div>
-
-              <div class="quote-submit-wrap">
-                <button type="submit" class="btn-teal-arrow quote-submit-btn">
-                  <span>WORK WITH US</span>
-                  <span class="btn-arrow-box" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                      <line x1="5" y1="12" x2="19" y2="12"></line>
-                      <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
-                  </span>
-                </button>
-              </div>
-            </form>
-          </div>
-
-        </div>
-      </div>
-    </section>
   </main>
 
-  <!-- ==================== FOOTER (EXACT FIGMA) ==================== -->
-  <footer class="site-footer">
-    <div class="site-container">
+  <!-- ==================== FOOTER (NEW FIGMA CENTERED 3-COLUMN) ==================== -->
+  <footer class="site-footer site-footer--v2">
+    <div class="site-container container-1140">
 
-      <!-- Top Grid -->
-      <div class="footer-top" data-aos="fade-up">
+      <div class="footer-v2-grid" data-aos="fade-up">
 
-        <!-- About Column with Figma Footer Logo -->
-        <div class="footer-about">
-          <a href="index.html" class="footer-logo" aria-label="Al Rayyan Home">
-            <img src="assets/images/global/footer-logo.png" alt="Al Rayyan Logo">
+        <!-- Left Column: Company -->
+        <div class="footer-v2-col">
+          <h4 class="footer-v2-title">COMPANY</h4>
+          <ul class="footer-v2-links">
+            <li><a href="#about">ABOUT</a></li>
+            <li><a href="#clients">OUR CLIENTS</a></li>
+            <li><a href="#blogs">BLOGS</a></li>
+            <li><a href="#privacy">PRIVACY POLICY</a></li>
+          </ul>
+        </div>
+
+        <!-- Center Column: Brand + Description + Social Icons -->
+        <div class="footer-v2-brand-col">
+          <a href="index.html" class="footer-v2-logo" aria-label="Al Rayyan Home">
+            <img src="assets/images/global/header-logo.png" alt="Al Rayyan Energy and Industrial Solutions">
           </a>
-          <p class="footer-desc">
-            Al Rayyan Energy &amp; Industrial Solutions LLC is a dedicated supply partner to the UAE's energy and
-            industrial sectors.
+          <p class="footer-v2-desc">
+            AL RAYYAN ENERGY &amp; INDUSTRIAL SOLUTIONS LLC IS A DEDICATED SUPPLY PARTNER TO THE UAE'S ENERGY AND
+            INDUSTRIAL SECTORS.
           </p>
+          <div class="footer-v2-socials">
+            <a href="#" class="social-link" aria-label="Facebook">
+              <img src="assets/images/global/social-icons/facebook.svg" alt="Facebook">
+            </a>
+            <a href="#" class="social-link" aria-label="Instagram">
+              <img src="assets/images/global/social-icons/instagram.svg" alt="Instagram">
+            </a>
+            <a href="#" class="social-link" aria-label="YouTube">
+              <img src="assets/images/global/social-icons/youtube.svg" alt="YouTube">
+            </a>
+            <a href="#" class="social-link" aria-label="LinkedIn">
+              <img src="assets/images/global/social-icons/linkedin.svg" alt="LinkedIn">
+            </a>
+          </div>
         </div>
 
-        <!-- Company Column -->
-        <div class="footer-col">
-          <h4 class="footer-col-title">Company</h4>
-          <ul class="footer-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#clients">Our Clients</a></li>
-            <li><a href="#blogs">Blogs</a></li>
-            <li><a href="#privacy">Privacy Policy</a></li>
-          </ul>
-        </div>
-
-        <!-- Services Column (with vertical divider) -->
-        <div class="footer-col has-divider">
-          <h4 class="footer-col-title">Services</h4>
-          <ul class="footer-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#clients">Our Clients</a></li>
-            <li><a href="#blogs">Blogs</a></li>
-            <li><a href="#privacy">Privacy Policy</a></li>
-          </ul>
-        </div>
-
-        <!-- Products Column (with vertical divider) -->
-        <div class="footer-col has-divider">
-          <h4 class="footer-col-title">Products</h4>
-          <ul class="footer-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#clients">Our Clients</a></li>
-            <li><a href="#blogs">Blogs</a></li>
-            <li><a href="#privacy">Privacy Policy</a></li>
+        <!-- Right Column: Solutions -->
+        <div class="footer-v2-col">
+          <h4 class="footer-v2-title">SOLUTIONS</h4>
+          <ul class="footer-v2-links">
+            <li><a href="products.html">PIPES</a></li>
+            <li><a href="products.html">VALVES</a></li>
+            <li><a href="products.html">FLANGES</a></li>
+            <li><a href="products.html">FITTINGS</a></li>
           </ul>
         </div>
 
       </div>
 
-      <!-- Bottom Bar -->
-      <div class="footer-bottom">
-        <div class="footer-bottom-inner">
-
-          <div class="copyright">
-            &copy;2026 al-rayyan - All rights reserved
-          </div>
-
-          <div class="footer-social-wrap">
-            <span class="follow-text">Follow me</span>
-            <div class="social-icons-group">
-
-              <!-- Direct Figma Exported Social SVGs -->
-              <a href="#" class="social-link" aria-label="Facebook">
-                <img src="assets/images/global/social-icons/facebook.svg" alt="Facebook">
-              </a>
-
-              <a href="#" class="social-link" aria-label="Instagram">
-                <img src="assets/images/global/social-icons/instagram.svg" alt="Instagram">
-              </a>
-
-              <a href="#" class="social-link" aria-label="YouTube">
-                <img src="assets/images/global/social-icons/youtube.svg" alt="YouTube">
-              </a>
-
-              <a href="#" class="social-link" aria-label="LinkedIn">
-                <img src="assets/images/global/social-icons/linkedin.svg" alt="LinkedIn">
-              </a>
-
-              <a href="#" class="social-link" aria-label="Spotify">
-                <img src="assets/images/global/social-icons/spotify.svg" alt="Spotify">
-              </a>
-
-            </div>
-          </div>
-
-        </div>
+      <!-- Bottom Copyright Bar -->
+      <div class="footer-v2-bottom">
+        <p class="footer-v2-copyright">&copy;2026 al-rayyan - All rights reserved</p>
       </div>
 
     </div>
@@ -1294,11 +1230,12 @@
   <script src="js/aos.js"></script>
   <script src="js/aos-init.js"></script>
   <script src="js/digital-counter.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/hero-banner-slider.js"></script>
   <script src="js/three.min.js"></script>
-  <script src="js/liquid-heat-wave.js"></script>
-  <script src="js/hero-slider.js"></script>
+  <script src="js/services-3d-carousel.js"></script>
   <script src="js/flange-scroll.js"></script>
-  <script src="js/services-slider.js"></script>
+  <script src="js/process-scroll.js"></script>
   <script src="js/testimonials-slider.js"></script>
   <script src="js/faq-accordion.js"></script>
 </body>
