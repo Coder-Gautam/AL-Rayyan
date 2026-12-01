@@ -1,6 +1,6 @@
 /**
  * Al Rayyan - Our Services 2-by-2 Paired 3D Showcase Carousel
- * Renders 12 interactive Three.js product models in 6 synchronized pairs (2 visible at a time).
+ * Renders 6 interactive Three.js product discipline models in 3 synchronized pairs (2 visible at a time).
  * Supports drag-to-rotate on each 3D stage, smooth scale transitions, auto-advance, and hover pause.
  */
 (function () {
@@ -481,18 +481,42 @@
     }
 
     var ITEMS = [
-      { mk: mkPipes, name: "Seamless & welded pipes", cat: "Piping bulk materials", href: "products.html" },
-      { mk: mkValve, name: "Gate valves", cat: "Manual, actuated & control valves", href: "products.html" },
-      { mk: mkCable, name: "Power & instrument cables", cat: "Electrical & instrumentation bulk", href: "products.html" },
-      { mk: mkIBeam, name: "Beams & sections", cat: "Structural steel", href: "products.html" },
-      { mk: mkFlange, name: "Weld neck flanges", cat: "Piping bulk materials", href: "products.html" },
-      { mk: mkYStrainer, name: "Y-type strainers", cat: "Piping specialties", href: "products.html" },
-      { mk: mkHelmet, name: "Safety helmets", cat: "PPE, consumables & MRO", href: "products.html" },
-      { mk: mkElbow, name: "Butt-weld fittings", cat: "Piping bulk materials", href: "products.html" },
-      { mk: mkBallValve, name: "Ball valves", cat: "Manual, actuated & control valves", href: "products.html" },
-      { mk: mkCableTray, name: "Cable trays & ladders", cat: "Electrical & instrumentation bulk", href: "products.html" },
-      { mk: mkGasket, name: "Spiral wound gaskets", cat: "Gaskets & fasteners", href: "products.html" },
-      { mk: mkStudBolts, name: "Stud bolts & nuts", cat: "Gaskets & fasteners", href: "products.html" }
+      {
+        mk: mkGasket,
+        name: "Electrical & Instrumentation Bulk",
+        cat: "Power & instrument cables, cable trays, glands & fittings",
+        href: "products.html"
+      },
+      {
+        mk: mkPipes,
+        name: "Piping Bulk Materials",
+        cat: "Seamless & welded pipes, fittings, flanges & gaskets",
+        href: "products.html"
+      },
+      {
+        mk: mkBallValve,
+        name: "Piping Specialties",
+        cat: "Manual, actuated & control valves and inline specialties",
+        href: "products.html"
+      },
+      {
+        mk: mkElbow,
+        name: "Equipment & Engineered Packages",
+        cat: "Strainers, filtration skids & custom process packages",
+        href: "products.html"
+      },
+      {
+        mk: mkIBeam,
+        name: "Structural Steel",
+        cat: "Beams, sections, plates, angles & fabricated steel",
+        href: "products.html"
+      },
+      {
+        mk: mkHelmet,
+        name: "PPE, Industrial Consumables & MRO",
+        cat: "Safety gear, welding consumables, fasteners & MRO",
+        href: "products.html"
+      }
     ];
 
     var PAIRS = [];
