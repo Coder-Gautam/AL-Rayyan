@@ -4801,12 +4801,10 @@ p.body-text {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(9, 42, 48, 0.46) 0%,
-    rgba(9, 42, 48, 0.58) 55%,
-    rgba(9, 42, 48, 0.76) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(9, 42, 48, 0.46) 0%,
+      rgba(9, 42, 48, 0.58) 55%,
+      rgba(9, 42, 48, 0.76) 100%);
   pointer-events: none;
   z-index: 1;
 }
@@ -4966,7 +4964,7 @@ p.body-text {
    ========================================================================== */
 .bulk-overview-section {
   background-color: var(--c-white);
-  padding-block: 80px;
+  padding-bottom: 0;
 }
 
 .bulk-header-wrap {
@@ -5038,7 +5036,7 @@ h2.main-heading.bulk-title,
    ========================================================================== */
 .main-products-section {
   background-color: var(--c-white);
-  padding-top: 10px;
+  padding-top: 0;
   padding-bottom: 90px;
 }
 
@@ -5375,12 +5373,12 @@ h2.main-heading.bulk-title,
 }
 
 /* ==========================================================================
-   INDUSTRY APPLICATIONS (WHITE BLOCK WITHIN SECTION)
+   INDUSTRY APPLICATIONS (#092A30 FULL-WIDTH SECTION WITH 4 SQUARE CARDS)
    ========================================================================== */
 .industry-apps-block {
   width: 100%;
-  background-color: var(--c-white);
-  padding: clamp(60px, 6vw, 85px) 0;
+  background-color: #092A30;
+  padding: clamp(72px, 7.5vw, 96px) 0;
 }
 
 .industry-apps-title {
@@ -5391,50 +5389,54 @@ h2.main-heading.bulk-title,
   letter-spacing: 0.14em;
   text-transform: uppercase;
   text-align: center;
-  color: var(--c-dark-text);
-  margin: 0 0 clamp(44px, 4.8vw, 64px) 0;
+  color: var(--c-white);
+  margin: 0 0 clamp(38px, 4.4vw, 56px) 0;
 }
 
 .industry-apps-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(36px, 5.5vw, 84px);
-}
-
-.industry-apps-col {
-  display: flex;
-  flex-direction: column;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
 }
 
 .industry-app-item {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  aspect-ratio: 1 / 1;
+  padding: 50px 20px 21px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 0;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.industry-app-item:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+  background-color: rgba(255, 255, 255, 0.06);
 }
 
 .industry-app-heading {
   font-family: var(--font-heading);
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 700;
+  line-height: 1.35;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--c-dark-text);
-  margin: 0 0 10px 0;
+  color: var(--c-white);
+  margin: 0 0 12px 0;
 }
 
 .industry-app-desc {
   font-family: var(--font-body);
-  font-size: clamp(14.5px, 1.1vw, 16px);
-  font-weight: 400;
-  line-height: 1.72;
-  color: rgba(9, 42, 48, 0.72);
+  font-size: 13.5px;
+  font-weight: 300;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.8);
   margin: 0;
-}
-
-.industry-apps-col .industry-divider {
-  width: 100%;
-  height: 1px;
-  background-color: var(--c-border);
-  margin: 26px 0;
 }
 
 @media (max-width: 991px) {
@@ -5452,13 +5454,33 @@ h2.main-heading.bulk-title,
   }
 
   .industry-apps-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 640px;
+    margin-inline: auto;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .industry-apps-block {
+    padding: 56px 0;
   }
 
-  .industry-apps-col:first-child {
-    border-bottom: 1px solid var(--c-border);
-    padding-bottom: 28px;
+  .industry-apps-title {
+    font-size: 26px;
+    letter-spacing: 0.12em;
+    margin-bottom: 32px;
+  }
+
+  .industry-apps-grid {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+    gap: 16px;
+  }
+
+  .industry-app-item {
+    aspect-ratio: auto;
+    padding: 28px 22px;
   }
 }
 
