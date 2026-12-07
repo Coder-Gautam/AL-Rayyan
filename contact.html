@@ -19,74 +19,108 @@
   <link rel="stylesheet" href="css/aos.css">
 
   <!-- Master Stylesheet (Strict Brand Palette & Exact Figma Aligned) -->
-  <link rel="stylesheet" href="css/main.css?v=3.2">
+  <link rel="stylesheet" href="css/main.css?v=4.6">
 </head>
 
 <body>
 
-  <!-- ==================== HEADER (EXACT FIGMA REPLICA) ==================== -->
-  <header class="site-header">
-    <div class="site-container header-inner">
+  <!-- ==================== HEADER (NEW FIGMA OVERLAY HEADER) ==================== -->
+  <header class="hero-header" id="siteHeader">
+    <div class="site-container container-1140 hero-header-inner">
 
-      <!-- Left Group: Logo + Navigation + Search -->
-      <div class="header-left-group">
-        <a href="index.html" class="header-brand" aria-label="Al Rayyan Home">
+      <!-- Top-Right Utility Box -->
+      <div class="hero-utility-row">
+        <div class="hero-utility-box">
+          <button type="button" class="hero-utility-btn" id="heroLangBtn" aria-label="Switch Language">
+            LANGUAGE
+          </button>
+          <a href="index.html#blogs" class="hero-utility-link">BLOGS</a>
+          <a href="contact.html" class="hero-utility-link">CONTACT US</a>
+          <button type="button" class="hero-search-toggle" id="heroSearchToggle" aria-label="Toggle search"
+            aria-expanded="false" aria-controls="heroSearchBar">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="hero-search-bar" id="heroSearchBar" aria-hidden="true">
+          <input type="search" id="heroSearchInput" placeholder="Search products or services..."
+            aria-label="Search site">
+          <button type="button" class="hero-search-close" id="heroSearchClose"
+            aria-label="Close search">&times;</button>
+        </div>
+      </div>
+
+      <!-- Main Header Row: Logo Left + Navigation Right -->
+      <div class="hero-nav-row">
+        <a href="index.html" class="hero-brand" aria-label="Al Rayyan Home">
           <img src="assets/images/global/header-logo.png" alt="Al Rayyan Energy and Industrial Solutions">
         </a>
 
-        <nav class="header-nav" aria-label="Main Navigation">
-          <ul>
-            <li class="nav-item">
-              <a href="index.html#about" class="nav-link">About</a>
-            </li>
-            <li class="nav-item">
-              <a href="products.html" class="nav-link">Products</a>
-            </li>
-            <li class="nav-item">
-              <a href="index.html#clients" class="nav-link">Our Clients</a>
-            </li>
-            <li class="nav-item">
-              <a href="index.html#partners" class="nav-link">Our Partners</a>
-            </li>
-            <li class="nav-item">
-              <a href="index.html#blogs" class="nav-link">Blogs</a>
-            </li>
+        <nav class="hero-nav" aria-label="Main Navigation">
+          <ul class="hero-nav-list">
+            <li><a href="index.html#about" class="hero-nav-link">ABOUT</a></li>
+            <li><a href="products.html" class="hero-nav-link">PRODUCTS</a></li>
+            <li><a href="index.html#clients" class="hero-nav-link">OUR CLIENTS</a></li>
+            <li><a href="index.html#partners" class="hero-nav-link">OUR PARTNERS</a></li>
+            <li><a href="contact.html" class="hero-nav-link active">QUOTE</a></li>
           </ul>
         </nav>
 
-        <div class="header-search">
-          <input type="text" placeholder="Search" aria-label="Search site">
-          <span class="search-icon">
-            <img src="assets/images/global/search-svg.svg" alt="Search icon">
-          </span>
+        <button type="button" class="hero-burger" id="heroBurger" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="heroMobileMenu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="hero-mobile-menu" id="heroMobileMenu" aria-hidden="true">
+      <div class="site-container container-1140">
+        <ul class="hero-mobile-links">
+          <li><a href="index.html#about">ABOUT</a></li>
+          <li><a href="products.html">PRODUCTS</a></li>
+          <li><a href="index.html#clients">OUR CLIENTS</a></li>
+          <li><a href="index.html#partners">OUR PARTNERS</a></li>
+          <li><a href="contact.html">QUOTE</a></li>
+          <li><a href="index.html#blogs">BLOGS</a></li>
+          <li><a href="contact.html">CONTACT US</a></li>
+        </ul>
+        <div class="hero-mobile-utils">
+          <button type="button" class="hero-utility-btn" id="heroMobileLangBtn">LANGUAGE: EN</button>
         </div>
       </div>
-
-      <!-- Right Group: Flag + Buttons -->
-      <div class="header-right-group">
-        <div class="lang-selector" title="Language">
-          <img src="assets/images/global/flag-icon.png" alt="English flag">
-          <span>En</span>
-        </div>
-
-        <a href="#rfqForm" class="btn-quote">Request a quote</a>
-        <a href="contact.html" class="btn-contact" style="background-color: var(--c-dark-navy); color: #fff;">Contact us</a>
-      </div>
-
     </div>
   </header>
 
-  <!-- ==================== MAIN CONTACT PAGE ==================== -->
-  <main class="contact-page-section">
-    <div class="site-container">
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main>
 
-      <!-- Header / Title -->
-      <div class="contact-hero-wrap" data-aos="fade-up">
-        <h1 class="contact-page-title">Let's support your next project.</h1>
-        <p class="contact-page-subtitle">
-          Send your requirement and we'll respond with a technical and commercial review.
-        </p>
+    <!-- ==================== CONTACT HERO BANNER ==================== -->
+    <section class="page-hero-section page-hero-section--contact" id="contactHero" aria-labelledby="contactHeroTitle">
+      <div class="site-container container-1140 page-hero-inner">
+        <div class="page-hero-content" data-aos="fade-up">
+          <h1 class="page-hero-title" id="contactHeroTitle">CONTACT US</h1>
+        </div>
       </div>
+    </section>
+
+    <!-- ==================== CONTACT FORM & DETAILS SECTION ==================== -->
+    <section class="contact-page-section">
+      <div class="site-container container-1140">
+
+        <!-- Header / Title -->
+        <div class="contact-hero-wrap" data-aos="fade-up">
+          <h2 class="contact-page-title">Let's support your next project.</h2>
+          <p class="contact-page-subtitle">
+            Send your requirement and we'll respond with a technical and commercial review.
+          </p>
+        </div>
 
       <!-- Two-Column Grid: Form + Info Cards -->
       <div class="contact-grid">
@@ -199,92 +233,68 @@
         </aside>
 
       </div>
-    </div>
+      </div>
+    </section>
   </main>
 
-  <!-- ==================== FOOTER (EXACT FIGMA REPLICA) ==================== -->
-  <footer class="site-footer">
-    <div class="site-container">
+  <!-- ==================== FOOTER (NEW FIGMA CENTERED 3-COLUMN) ==================== -->
+  <footer class="site-footer site-footer--v2">
+    <div class="site-container container-1140">
 
-      <!-- Top Grid -->
-      <div class="footer-top" data-aos="fade-up">
+      <div class="footer-v2-grid" data-aos="fade-up">
 
-        <!-- About Column with Figma Footer Logo -->
-        <div class="footer-about">
-          <a href="index.html" class="footer-logo" aria-label="Al Rayyan Home">
-            <img src="assets/images/global/footer-logo.png" alt="Al Rayyan Logo">
+        <!-- Left Column: Company -->
+        <div class="footer-v2-col">
+          <h4 class="footer-v2-title">COMPANY</h4>
+          <ul class="footer-v2-links">
+            <li><a href="index.html#about">ABOUT</a></li>
+            <li><a href="index.html#clients">OUR CLIENTS</a></li>
+            <li><a href="index.html#blogs">BLOGS</a></li>
+            <li><a href="index.html#privacy">PRIVACY POLICY</a></li>
+          </ul>
+        </div>
+
+        <!-- Center Column: Brand + Description + Social Icons -->
+        <div class="footer-v2-brand-col">
+          <a href="index.html" class="footer-v2-logo" aria-label="Al Rayyan Home">
+            <img src="assets/images/global/header-logo.png" alt="Al Rayyan Energy and Industrial Solutions">
           </a>
-          <p class="footer-desc">
-            Al Rayyan Energy &amp; Industrial Solutions LLC is a dedicated supply partner to the UAE's energy and
-            industrial sectors.
+          <p class="footer-v2-desc">
+            AL RAYYAN ENERGY &amp; INDUSTRIAL SOLUTIONS LLC IS A DEDICATED SUPPLY PARTNER TO THE UAE'S ENERGY AND
+            INDUSTRIAL SECTORS.
           </p>
+          <div class="footer-v2-socials">
+            <a href="#" class="social-link" aria-label="Facebook">
+              <img src="assets/new-assets/SM-icons/facebook.svg" alt="Facebook">
+            </a>
+            <a href="#" class="social-link" aria-label="Instagram">
+              <img src="assets/new-assets/SM-icons/instagram.svg" alt="Instagram">
+            </a>
+            <a href="#" class="social-link" aria-label="YouTube">
+              <img src="assets/new-assets/SM-icons/youtube.svg" alt="YouTube">
+            </a>
+            <a href="#" class="social-link" aria-label="LinkedIn">
+              <img src="assets/new-assets/SM-icons/linkedin.svg" alt="LinkedIn">
+            </a>
+          </div>
         </div>
 
-        <!-- Company Column -->
-        <div class="footer-col">
-          <h4 class="footer-col-title">Company</h4>
-          <ul class="footer-links">
-            <li><a href="index.html#about">About</a></li>
-            <li><a href="index.html#clients">Our Clients</a></li>
-            <li><a href="index.html#blogs">Blogs</a></li>
-            <li><a href="#privacy">Privacy Policy</a></li>
-          </ul>
-        </div>
-
-        <!-- Services Column (with vertical divider) -->
-        <div class="footer-col has-divider">
-          <h4 class="footer-col-title">Services</h4>
-          <ul class="footer-links">
-            <li><a href="index.html#services">Piping Bulk</a></li>
-            <li><a href="index.html#services">Valves &amp; Control</a></li>
-            <li><a href="index.html#services">E&amp;I Packages</a></li>
-            <li><a href="index.html#services">MRO &amp; Fasteners</a></li>
-          </ul>
-        </div>
-
-        <!-- Products Column (with vertical divider) -->
-        <div class="footer-col has-divider">
-          <h4 class="footer-col-title">Products</h4>
-          <ul class="footer-links">
-            <li><a href="products.html">Pipe Suppliers UAE</a></li>
-            <li><a href="products.html">Cable Trays &amp; Ladders</a></li>
-            <li><a href="products.html">Copper Grounding</a></li>
-            <li><a href="products.html">Instrumentation Valves</a></li>
+        <!-- Right Column: Solutions -->
+        <div class="footer-v2-col">
+          <h4 class="footer-v2-title">SOLUTIONS</h4>
+          <ul class="footer-v2-links">
+            <li><a href="products.html">PIPES</a></li>
+            <li><a href="products.html">VALVES</a></li>
+            <li><a href="products.html">FLANGES</a></li>
+            <li><a href="products.html">FITTINGS</a></li>
           </ul>
         </div>
 
       </div>
 
-      <!-- Bottom Bar -->
-      <div class="footer-bottom">
-        <div class="footer-bottom-inner">
-
-          <div class="copyright">
-            &copy;2026 al-rayyan - All rights reserved
-          </div>
-
-          <div class="footer-social-wrap">
-            <span class="follow-text">Follow me</span>
-            <div class="social-icons-group">
-              <a href="#" class="social-link" aria-label="Facebook">
-                <img src="assets/images/global/social-icons/facebook.svg" alt="Facebook">
-              </a>
-              <a href="#" class="social-link" aria-label="Instagram">
-                <img src="assets/images/global/social-icons/instagram.svg" alt="Instagram">
-              </a>
-              <a href="#" class="social-link" aria-label="YouTube">
-                <img src="assets/images/global/social-icons/youtube.svg" alt="YouTube">
-              </a>
-              <a href="#" class="social-link" aria-label="LinkedIn">
-                <img src="assets/images/global/social-icons/linkedin.svg" alt="LinkedIn">
-              </a>
-              <a href="#" class="social-link" aria-label="Spotify">
-                <img src="assets/images/global/social-icons/spotify.svg" alt="Spotify">
-              </a>
-            </div>
-          </div>
-
-        </div>
+      <!-- Bottom Copyright Bar -->
+      <div class="footer-v2-bottom">
+        <p class="footer-v2-copyright">&copy;2026 al-rayyan - All rights reserved</p>
       </div>
 
     </div>
@@ -319,6 +329,7 @@
   <!-- Scripts -->
   <script src="js/aos.js"></script>
   <script src="js/aos-init.js"></script>
+  <script src="js/header.js"></script>
   <script src="js/enquiry-cart.js"></script>
   <script>
     // WhatsApp button handler on contact form

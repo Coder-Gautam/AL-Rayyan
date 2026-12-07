@@ -8,7 +8,11 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     var header = document.getElementById("siteHeader");
-    var hero = document.getElementById("heroBanner");
+    var hero =
+      document.getElementById("heroBanner") ||
+      document.getElementById("productHero") ||
+      document.getElementById("contactHero");
+    var isSolidHeader = header ? header.classList.contains("hero-header--solid") : false;
     var burger = document.getElementById("heroBurger");
     var mobileMenu = document.getElementById("heroMobileMenu");
     var searchToggle = document.getElementById("heroSearchToggle");
@@ -21,9 +25,11 @@
     var wasSticky = false;
 
     function updateHeaderSticky() {
-      var passedHero = hero
-        ? hero.getBoundingClientRect().bottom <= 0
-        : window.scrollY > 120;
+      var passedHero = isSolidHeader
+        ? window.scrollY > 40
+        : hero
+          ? hero.getBoundingClientRect().bottom <= 0
+          : window.scrollY > 120;
 
       if (passedHero !== wasSticky) {
         wasSticky = passedHero;
