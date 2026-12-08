@@ -102,10 +102,12 @@
 
     prevBtn.addEventListener("click", function () {
       goToDom(domIndex - 1);
+      restartAutoPlay();
     });
 
     nextBtn.addEventListener("click", function () {
       goToDom(domIndex + 1);
+      restartAutoPlay();
     });
 
     // Clicking a peeking side card centers it smoothly
@@ -115,6 +117,7 @@
       var idx = allCards.indexOf(clickedCard);
       if (idx > -1 && idx !== domIndex) {
         goToDom(idx);
+        restartAutoPlay();
       }
     });
 
@@ -128,6 +131,7 @@
       var diff = touchStartX - e.changedTouches[0].screenX;
       if (Math.abs(diff) > 40) {
         goToDom(diff > 0 ? domIndex + 1 : domIndex - 1);
+        restartAutoPlay();
       }
     }, { passive: true });
 
@@ -135,8 +139,50 @@
     slider.addEventListener("keydown", function (e) {
       if (e.key === "ArrowLeft") {
         goToDom(domIndex - 1);
+        restartAutoPlay();
       } else if (e.key === "ArrowRight") {
         goToDom(domIndex + 1);
+        restartAutoPlay();
+      }
+    });
+
+    // Auto-slide one by one every 2 seconds (pause on hover/focus)
+    var AUTO_INTERVAL = 3000;
+    var autoTimer = null;
+    var isPaused = false;
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function startAutoPlay() {
+      if (reduceMotion || autoTimer) return;
+      autoTimer = setInterval(function () {
+        if (!isPaused && !isTransitioning && !document.hidden) {
+          goToDom(domIndex + 1);
+        }
+      }, AUTO_INTERVAL);
+    }
+
+    function stopAutoPlay() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    }
+
+    function restartAutoPlay() {
+      stopAutoPlay();
+      startAutoPlay();
+    }
+
+    slider.addEventListener("mouseenter", function () { isPaused = true; });
+    slider.addEventListener("mouseleave", function () { isPaused = false; });
+    slider.addEventListener("focusin", function () { isPaused = true; });
+    slider.addEventListener("focusout", function () { isPaused = false; });
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        stopAutoPlay();
+      } else {
+        startAutoPlay();
       }
     });
 
@@ -149,5 +195,6 @@
     });
 
     applyPosition(domIndex, true);
+    startAutoPlay();
   }
 })();

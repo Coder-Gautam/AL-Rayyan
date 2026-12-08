@@ -114,8 +114,8 @@
         m.position.set(0, p[4] - 0.35, p[3] - (p[4] ? 0.1 : 0));
         G.add(m);
       });
-      G.scale.setScalar(0.78);
-      G.position.y = -0.1;
+      G.scale.setScalar(1.02);
+      G.position.set(0, 0.04, 0);
       G.rotation.set(0.22, -1.0, 0);
       return G;
     }
@@ -137,9 +137,10 @@
       e2.rotation.set(0, Math.PI / 2, 0);
       e2.position.set(0, R, 0);
       G.add(e2);
-      G.position.set(-0.42, -0.5, 0);
+      G.position.set(-0.425, -0.425, 0);
       var W = new T.Group();
       W.add(G);
+      W.scale.setScalar(1.18);
       W.rotation.set(0.25, -0.25, 0);
       return W;
     }
@@ -237,8 +238,9 @@
         G.add(lathe(ringProfile(r0, r0 + 0.0233, 0.11), i % 2 ? M.graphite : M.steel));
       }
       G.add(lathe(ringProfile(0.44, 0.52, 0.07), M.brushed));
+      G.scale.setScalar(1.22);
       G.rotation.set(1.05, 0, 0.25);
-      G.position.y = -0.1;
+      G.position.set(0, 0, 0);
       return G;
     }
 
@@ -302,8 +304,8 @@
       var nut = hexNut(0.12, 0.08, M.steel, M);
       nut.position.y = 0.82;
       G.add(nut);
-      G.scale.setScalar(0.95);
-      G.position.set(-0.15, -0.35, 0);
+      G.scale.setScalar(1.12);
+      G.position.set(-0.2, -0.12, 0);
       G.rotation.set(0.3, -0.55, 0);
       return G;
     }
@@ -437,8 +439,8 @@
       var mill = new T.MeshStandardMaterial({ color: 0x59636b, metalness: 0.85, roughness: 0.48 });
       var G = new T.Group();
       G.add(new T.Mesh(geo, mill));
-      G.scale.setScalar(0.9);
-      G.position.y = -0.05;
+      G.scale.setScalar(1.12);
+      G.position.set(0, 0, 0);
       G.rotation.set(0.35, -0.85, 0);
       return G;
     }
@@ -474,8 +476,8 @@
       band.scale.set(1, 1, 1.22);
       band.position.y = 0.03;
       G.add(band);
-      G.scale.setScalar(1.05);
-      G.position.y = -0.3;
+      G.scale.setScalar(1.22);
+      G.position.set(0, -0.26, 0);
       G.rotation.set(0.42, -0.7, 0);
       return G;
     }
@@ -548,9 +550,10 @@
       renderer.setClearColor(0x000000, 0);
 
       var scene = new T.Scene();
+      var lookTarget = new T.Vector3(0, -0.02, 0);
       var camera = new T.PerspectiveCamera(28, 1, 0.1, 100);
-      camera.position.set(0, 0.9, 6.2);
-      camera.lookAt(0, -0.34, 0);
+      camera.position.set(0, 0.65, 4.9);
+      camera.lookAt(lookTarget);
 
       // Studio environment lighting for crisp metallic reflections
       (function () {
@@ -594,7 +597,7 @@
         new T.MeshBasicMaterial({ map: new T.CanvasTexture(sc), transparent: true, depthWrite: false })
       );
       shadowPlane.rotation.x = -Math.PI / 2;
-      shadowPlane.position.y = -1.16;
+      shadowPlane.position.y = -0.92;
       scene.add(shadowPlane);
 
       var M = createMaterials();
@@ -664,7 +667,8 @@
         if (!w || !h) return;
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
-        camera.position.z = w / h < 1 ? 7.2 : 6.2;
+        camera.position.z = w / h < 1.1 ? 5.6 : 4.9;
+        camera.lookAt(lookTarget);
         camera.updateProjectionMatrix();
       }
 
