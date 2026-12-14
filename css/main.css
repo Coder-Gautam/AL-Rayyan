@@ -4785,11 +4785,12 @@ p.body-text {
 }
 
 .faq-section--centered .faq-question {
-  font-family: var(--font-body);
-  font-size: clamp(15.5px, 1.15vw, 17px);
-  font-weight: 500;
+  font-family: var(--font-heading);
+  font-size: clamp(14px, 1.1vw, 15.5px);
+  font-weight: 600;
   color: var(--c-dark-text);
-  letter-spacing: 0;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .faq-section--centered .faq-answer {
