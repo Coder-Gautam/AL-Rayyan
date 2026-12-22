@@ -487,37 +487,37 @@
         mk: mkGasket,
         name: "Electrical & Instrumentation Bulk",
         cat: "Power & instrument cables, cable trays, glands & fittings",
-        href: "products.html"
+        href: "products.html#electrical-instrumentation"
       },
       {
         mk: mkPipes,
         name: "Piping Bulk Materials",
         cat: "Seamless & welded pipes, fittings, flanges & gaskets",
-        href: "products.html"
+        href: "products.html#piping-bulk"
       },
       {
         mk: mkBallValve,
         name: "Piping Specialties",
         cat: "Manual, actuated & control valves and inline specialties",
-        href: "products.html"
+        href: "products.html#piping-specialties"
       },
       {
         mk: mkElbow,
         name: "Equipment & Engineered Packages",
         cat: "Strainers, filtration skids & custom process packages",
-        href: "products.html"
+        href: "products.html#equipment-packages"
       },
       {
         mk: mkIBeam,
         name: "Structural Steel",
         cat: "Beams, sections, plates, angles & fabricated steel",
-        href: "products.html"
+        href: "products.html#structural-steel"
       },
       {
         mk: mkHelmet,
         name: "PPE, Industrial Consumables & MRO",
         cat: "Safety gear, welding consumables, fasteners & MRO",
-        href: "products.html"
+        href: "products.html#ppe-mro"
       }
     ];
 
