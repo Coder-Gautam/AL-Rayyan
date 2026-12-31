@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="css/aos.css">
 
   <!-- Master Stylesheet (Strict Palette & Figma Aligned) -->
-  <link rel="stylesheet" href="css/main.css?v=5.5">
+  <link rel="stylesheet" href="css/main.css?v=5.6">
 </head>
 
 <body>
@@ -60,7 +60,7 @@
 
         <nav class="hero-nav" aria-label="Main Navigation">
           <ul class="hero-nav-list">
-            <li><a href="#about" class="hero-nav-link">ABOUT</a></li>
+            <li><a href="index.html" class="hero-nav-link active">HOME</a></li>
             <li><a href="products.html" class="hero-nav-link">PRODUCTS</a></li>
             <li><a href="#clients" class="hero-nav-link">OUR CLIENTS</a></li>
             <li><a href="#partners" class="hero-nav-link">OUR PARTNERS</a></li>
@@ -81,7 +81,7 @@
     <div class="hero-mobile-menu" id="heroMobileMenu" aria-hidden="true">
       <div class="site-container container-1140">
         <ul class="hero-mobile-links">
-          <li><a href="#about">ABOUT</a></li>
+          <li><a href="index.html">HOME</a></li>
           <li><a href="products.html">PRODUCTS</a></li>
           <li><a href="#clients">OUR CLIENTS</a></li>
           <li><a href="#partners">OUR PARTNERS</a></li>
@@ -106,7 +106,7 @@
         <!-- Slide 1 -->
         <article class="hero-banner-slide is-active" data-slide-index="0" aria-hidden="false">
           <div class="hero-banner-bg" aria-hidden="true">
-            <img src="assets/new-assets/Home/new-hero-bg.png" alt="" class="hero-banner-img" fetchpriority="high">
+            <img src="assets/BACKGROUNDS/SLIDE 1.jpg" alt="" class="hero-banner-img" fetchpriority="high">
             <div class="hero-banner-overlay"></div>
           </div>
           <div class="site-container container-1140 hero-banner-container">
@@ -131,10 +131,11 @@
           </div>
         </article>
 
-        <!-- Slide 2 -->
+        <!-- Slide 2 (Dual Auto-Sliding Background: Slide 2 A -> Slide 2 B) -->
         <article class="hero-banner-slide" data-slide-index="1" aria-hidden="true">
-          <div class="hero-banner-bg" aria-hidden="true">
-            <img src="assets/new-assets/Home/slide2.jpg" alt="" class="hero-banner-img" loading="eager">
+          <div class="hero-banner-bg has-multi-bg" aria-hidden="true">
+            <img src="assets/BACKGROUNDS/Slide 2 A.jpg" alt="" class="hero-banner-img is-bg-active" loading="eager">
+            <img src="assets/BACKGROUNDS/Slide 2 B.jpg" alt="" class="hero-banner-img" loading="eager">
             <div class="hero-banner-overlay"></div>
           </div>
           <div class="site-container container-1140 hero-banner-container">
@@ -159,10 +160,11 @@
           </div>
         </article>
 
-        <!-- Slide 3 -->
+        <!-- Slide 3 (Dual Auto-Sliding Background: Slide 3 A -> Slide 3 B) -->
         <article class="hero-banner-slide" data-slide-index="2" aria-hidden="true">
-          <div class="hero-banner-bg" aria-hidden="true">
-            <img src="assets/new-assets/Home/slide3.jpg" alt="" class="hero-banner-img" loading="eager">
+          <div class="hero-banner-bg has-multi-bg" aria-hidden="true">
+            <img src="assets/BACKGROUNDS/Slide 3 A.jpg" alt="" class="hero-banner-img is-bg-active" loading="eager">
+            <img src="assets/BACKGROUNDS/Slide 3 B.jpg" alt="" class="hero-banner-img" loading="eager">
             <div class="hero-banner-overlay"></div>
           </div>
           <div class="site-container container-1140 hero-banner-container">
@@ -190,7 +192,7 @@
         <!-- Slide 4 -->
         <article class="hero-banner-slide" data-slide-index="3" aria-hidden="true">
           <div class="hero-banner-bg" aria-hidden="true">
-            <img src="assets/new-assets/Home/slide4.jpg" alt="" class="hero-banner-img" loading="eager">
+            <img src="assets/BACKGROUNDS/Slide 4.jpg" alt="" class="hero-banner-img" loading="eager">
             <div class="hero-banner-overlay"></div>
           </div>
           <div class="site-container container-1140 hero-banner-container">
@@ -443,9 +445,9 @@
                   <div class="svc-3d-fallback" aria-hidden="true">3D preview unavailable in this browser.</div>
                 </div>
                 <div class="svc-3d-cap in">
-                  <h3 class="svc-3d-name">Electrical &amp; Instrumentation Bulk</h3>
-                  <p class="svc-3d-cat">Power &amp; instrument cables, cable trays, glands &amp; fittings</p>
-                  <a href="products.html" class="svc-3d-link">
+                  <h3 class="svc-3d-name">Piping Bulk Materials</h3>
+                  <p class="svc-3d-cat">Seamless &amp; welded pipes, fittings, flanges &amp; gaskets</p>
+                  <a href="products.html#piping-bulk" class="svc-3d-link">
                     <span>VIEW PRODUCT</span>
                     <span aria-hidden="true">&rarr;</span>
                   </a>
@@ -479,9 +481,9 @@
                   <div class="svc-3d-fallback" aria-hidden="true">3D preview unavailable in this browser.</div>
                 </div>
                 <div class="svc-3d-cap in">
-                  <h3 class="svc-3d-name">Piping Bulk Materials</h3>
-                  <p class="svc-3d-cat">Seamless &amp; welded pipes, fittings, flanges &amp; gaskets</p>
-                  <a href="products.html" class="svc-3d-link">
+                  <h3 class="svc-3d-name">Piping Specialties</h3>
+                  <p class="svc-3d-cat">Manual, actuated &amp; control valves and inline specialties</p>
+                  <a href="products.html#piping-specialties" class="svc-3d-link">
                     <span>VIEW PRODUCT</span>
                     <span aria-hidden="true">&rarr;</span>
                   </a>

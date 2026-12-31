@@ -482,12 +482,13 @@
       return G;
     }
 
-    var ITEMS = [
+    var ALL_ITEMS = [
       {
         mk: mkGasket,
         name: "Electrical & Instrumentation Bulk",
         cat: "Power & instrument cables, cable trays, glands & fittings",
-        href: "products.html#electrical-instrumentation"
+        href: "products.html#electrical-instrumentation",
+        hidden: true // Temporarily hidden from Solutions We Provide carousel
       },
       {
         mk: mkPipes,
@@ -521,9 +522,14 @@
       }
     ];
 
+    var ITEMS = ALL_ITEMS.filter(function (item) {
+      return !item.hidden;
+    });
+
     var PAIRS = [];
     for (var p = 0; p < ITEMS.length; p += 2) {
-      PAIRS.push([p, p + 1]);
+      var rightIdx = p + 1 < ITEMS.length ? p + 1 : 0;
+      PAIRS.push([p, rightIdx]);
     }
 
     var isAnyDragging = false;

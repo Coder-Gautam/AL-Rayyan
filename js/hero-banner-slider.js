@@ -1,12 +1,16 @@
 /**
- * Al Rayyan - 4-Slide Centered Hero Banner Slider
- * Auto-plays cleanly with progress indicators, arrow controls, touch swipe,
- * keyboard navigation, and hover/focus pause.
+ * Al Rayyan - 4-Slide Centered Hero Banner Slider & Product Page Auto-Sliding Background
+ * - Homepage: Auto-plays 4 slides with progress indicators, arrow controls, touch swipe,
+ *   keyboard navigation, and hover/focus pause. Slides with multiple backgrounds
+ *   (Slide 2 A/B & Slide 3 A/B) automatically crossfade through both images while active.
+ * - Product Page: Keeps hero text static while continuously crossfading background images.
  */
 (function () {
   "use strict";
 
-  var SLIDE_DURATION = 6000;
+  var SINGLE_SLIDE_DURATION = 5500;
+  var SUB_BG_DURATION = 4000;
+  var PAGE_HERO_BG_DURATION = 5000;
 
   function initHeroBannerSlider() {
     var hero = document.getElementById("heroBanner");
@@ -19,15 +23,38 @@
 
     if (slides.length <= 1) return;
 
-    hero.style.setProperty("--hero-slide-duration", SLIDE_DURATION + "ms");
-
     var currentIndex = 0;
+    var currentSubBg = 0;
     var timerId = null;
     var isPaused = false;
-    var remainingMs = SLIDE_DURATION;
-    var slideStartedAt = Date.now();
+    var stepRemainingMs = SINGLE_SLIDE_DURATION;
+    var stepStartedAt = Date.now();
     var touchStartX = 0;
     var touchStartY = 0;
+
+    function getSubBgs(slide) {
+      return Array.prototype.slice.call(
+        slide.querySelectorAll(".hero-banner-bg.has-multi-bg .hero-banner-img")
+      );
+    }
+
+    function setActiveSubBg(slide, bgIdx) {
+      var bgs = getSubBgs(slide);
+      if (bgs.length <= 1) return;
+      bgs.forEach(function (img, idx) {
+        img.classList.toggle("is-bg-active", idx === bgIdx);
+      });
+    }
+
+    function getSlideStepDuration(slide) {
+      var bgs = getSubBgs(slide);
+      return bgs.length > 1 ? SUB_BG_DURATION : SINGLE_SLIDE_DURATION;
+    }
+
+    function getSlideTotalDuration(slide) {
+      var bgs = getSubBgs(slide);
+      return bgs.length > 1 ? SUB_BG_DURATION * bgs.length : SINGLE_SLIDE_DURATION;
+    }
 
     function restartDotAnimation(dot) {
       var fill = dot.querySelector(".hero-slider-dot-fill");
@@ -40,11 +67,18 @@
     function goToSlide(nextIndex) {
       var total = slides.length;
       var target = ((nextIndex % total) + total) % total;
+      var targetSlide = slides[target];
+      var totalDuration = getSlideTotalDuration(targetSlide);
+
+      hero.style.setProperty("--hero-slide-duration", totalDuration + "ms");
 
       slides.forEach(function (slide, idx) {
         var active = idx === target;
         slide.classList.toggle("is-active", active);
         slide.setAttribute("aria-hidden", String(!active));
+        if (active) {
+          setActiveSubBg(slide, 0);
+        }
       });
 
       dots.forEach(function (dot, idx) {
@@ -57,7 +91,8 @@
       });
 
       currentIndex = target;
-      remainingMs = SLIDE_DURATION;
+      currentSubBg = 0;
+      stepRemainingMs = getSlideStepDuration(targetSlide);
     }
 
     function stopAutoPlay() {
@@ -70,18 +105,27 @@
     function scheduleNext(waitMs) {
       stopAutoPlay();
       if (isPaused || document.hidden) return;
-      var delay = typeof waitMs === "number" ? waitMs : SLIDE_DURATION;
-      slideStartedAt = Date.now();
+      var activeSlide = slides[currentIndex];
+      var delay = typeof waitMs === "number" ? waitMs : getSlideStepDuration(activeSlide);
+      stepStartedAt = Date.now();
       timerId = setTimeout(function () {
-        goToSlide(currentIndex + 1);
-        scheduleNext(SLIDE_DURATION);
+        var bgs = getSubBgs(activeSlide);
+        if (bgs.length > 1 && currentSubBg < bgs.length - 1) {
+          currentSubBg += 1;
+          setActiveSubBg(activeSlide, currentSubBg);
+          stepRemainingMs = SUB_BG_DURATION;
+          scheduleNext(SUB_BG_DURATION);
+        } else {
+          goToSlide(currentIndex + 1);
+          scheduleNext(stepRemainingMs);
+        }
       }, delay);
     }
 
     function pauseAutoPlay() {
       if (isPaused) return;
       isPaused = true;
-      remainingMs = Math.max(200, remainingMs - (Date.now() - slideStartedAt));
+      stepRemainingMs = Math.max(200, stepRemainingMs - (Date.now() - stepStartedAt));
       hero.classList.add("is-paused");
       stopAutoPlay();
     }
@@ -90,12 +134,12 @@
       if (!isPaused) return;
       isPaused = false;
       hero.classList.remove("is-paused");
-      scheduleNext(remainingMs);
+      scheduleNext(stepRemainingMs);
     }
 
     function stepSlide(delta) {
       goToSlide(currentIndex + delta);
-      scheduleNext(SLIDE_DURATION);
+      scheduleNext(stepRemainingMs);
     }
 
     if (prevBtn) {
@@ -117,10 +161,13 @@
         if (target !== currentIndex) {
           goToSlide(target);
         } else {
-          remainingMs = SLIDE_DURATION;
+          var activeSlide = slides[currentIndex];
+          currentSubBg = 0;
+          setActiveSubBg(activeSlide, 0);
+          stepRemainingMs = getSlideStepDuration(activeSlide);
           restartDotAnimation(dot);
         }
-        scheduleNext(SLIDE_DURATION);
+        scheduleNext(stepRemainingMs);
       });
     });
 
@@ -169,19 +216,71 @@
 
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) {
+        stepRemainingMs = Math.max(200, stepRemainingMs - (Date.now() - stepStartedAt));
         stopAutoPlay();
       } else if (!isPaused) {
-        scheduleNext(remainingMs);
+        scheduleNext(stepRemainingMs);
       }
     });
 
     goToSlide(0);
-    scheduleNext(SLIDE_DURATION);
+    scheduleNext(stepRemainingMs);
+  }
+
+  function initPageHeroBgSlider() {
+    var sliders = Array.prototype.slice.call(document.querySelectorAll(".page-hero-bg-slider"));
+    if (!sliders.length) return;
+
+    sliders.forEach(function (slider) {
+      var imgs = Array.prototype.slice.call(slider.querySelectorAll(".page-hero-bg-img"));
+      if (imgs.length <= 1) return;
+
+      var idx = 0;
+      var timer = null;
+
+      function show(nextIdx) {
+        idx = nextIdx % imgs.length;
+        imgs.forEach(function (img, i) {
+          img.classList.toggle("is-active", i === idx);
+        });
+      }
+
+      function start() {
+        stop();
+        if (document.hidden) return;
+        timer = setInterval(function () {
+          show(idx + 1);
+        }, PAGE_HERO_BG_DURATION);
+      }
+
+      function stop() {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+      }
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+          stop();
+        } else {
+          start();
+        }
+      });
+
+      show(0);
+      start();
+    });
+  }
+
+  function initAll() {
+    initHeroBannerSlider();
+    initPageHeroBgSlider();
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initHeroBannerSlider);
+    document.addEventListener("DOMContentLoaded", initAll);
   } else {
-    initHeroBannerSlider();
+    initAll();
   }
 })();

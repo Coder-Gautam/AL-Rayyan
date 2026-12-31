@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="css/aos.css">
 
   <!-- Master Stylesheet (Strict Brand Palette & Exact Figma Aligned) -->
-  <link rel="stylesheet" href="css/main.css?v=5.5">
+  <link rel="stylesheet" href="css/main.css?v=5.6">
 </head>
 
 <body>
@@ -62,7 +62,7 @@
 
         <nav class="hero-nav" aria-label="Main Navigation">
           <ul class="hero-nav-list">
-            <li><a href="index.html#about" class="hero-nav-link">ABOUT</a></li>
+            <li><a href="index.html" class="hero-nav-link">HOME</a></li>
             <li><a href="products.html" class="hero-nav-link active">PRODUCTS</a></li>
             <li><a href="index.html#clients" class="hero-nav-link">OUR CLIENTS</a></li>
             <li><a href="index.html#partners" class="hero-nav-link">OUR PARTNERS</a></li>
@@ -83,7 +83,7 @@
     <div class="hero-mobile-menu" id="heroMobileMenu" aria-hidden="true">
       <div class="site-container container-1140">
         <ul class="hero-mobile-links">
-          <li><a href="index.html#about">ABOUT</a></li>
+          <li><a href="index.html">HOME</a></li>
           <li><a href="products.html">PRODUCTS</a></li>
           <li><a href="index.html#clients">OUR CLIENTS</a></li>
           <li><a href="index.html#partners">OUR PARTNERS</a></li>
@@ -101,19 +101,22 @@
   <!-- ==================== MAIN CONTENT AREA ==================== -->
   <main>
 
-    <!-- ==================== HERO SECTION (EXACT FIGMA REPLICA) ==================== -->
-    <section class="page-hero-section" id="productHero" aria-label="Pipe Suppliers UAE Hero">
+    <!-- ==================== HERO SECTION (STATIC CONTENT + AUTO-SLIDING DUAL BG) ==================== -->
+    <section class="page-hero-section page-hero-section--products" id="productHero" aria-label="Pipe Suppliers UAE Hero">
+      <div class="page-hero-bg-slider" id="productHeroBgSlider" aria-hidden="true">
+        <img src="assets/BACKGROUNDS/PRODUCT PAGE BACKGROUND/PRODUCT PAGE 1.jpg" alt="" class="page-hero-bg-img is-active" fetchpriority="high">
+        <img src="assets/BACKGROUNDS/PRODUCT PAGE BACKGROUND/PRODUCT PAGE 2.jpg" alt="" class="page-hero-bg-img" loading="eager">
+      </div>
       <div class="site-container page-hero-inner">
         <div class="page-hero-content" data-aos="fade-up">
 
           <!-- Major Heading -->
-          <h1 class="page-hero-title">PIPE SUPPLIERS UAE</h1>
+          <h1 class="page-hero-title">PRODUCTS</h1>
 
           <!-- Body Description -->
           <p class="page-hero-desc">
-            Al Rayyan Energy &amp; Industrial Solutions LLC supplies critical engineering materials to the oil &amp;
-            gas,
-            energy, and industrial sectors.
+            6+ product lines for project and operational supply. Add items to your enquiry and send the whole list in
+            one go.
           </p>
 
           <!-- Breadcrumb Navigation -->
@@ -146,7 +149,8 @@
           <div class="catalog-search-row">
             <label class="catalog-search-box" aria-label="Search products">
               <svg class="catalog-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
@@ -423,7 +427,8 @@
 
       <!-- Bottom Copyright Bar -->
       <div class="footer-v2-bottom">
-        <p class="footer-v2-copyright">&copy; Copyright, All rights reserved by Al Rayyan Energy &amp; Industrial Solutions LLC.</p>
+        <p class="footer-v2-copyright">&copy; Copyright, All rights reserved by Al Rayyan Energy &amp; Industrial
+          Solutions LLC.</p>
       </div>
 
     </div>
@@ -459,6 +464,7 @@
   <script src="js/aos.js"></script>
   <script src="js/aos-init.js"></script>
   <script src="js/header.js"></script>
+  <script src="js/hero-banner-slider.js"></script>
   <script src="js/products-catalog.js"></script>
   <script src="js/faq-accordion.js"></script>
   <script src="js/enquiry-cart.js"></script>

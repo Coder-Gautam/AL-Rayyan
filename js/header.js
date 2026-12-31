@@ -1,18 +1,13 @@
 /**
- * Al Rayyan - Overlay Header Controller
- * Stays transparent over the hero banner; slides down smoothly as a compact sticky bar
- * (without the top utility strip) once the user scrolls past the hero section.
+ * Al Rayyan - Sticky Overlay Header Controller
+ * Stays fixed at the top of the viewport at all times; transitions cleanly into a solid
+ * dark frosted bar as soon as the user starts scrolling.
  */
 (function () {
   "use strict";
 
   document.addEventListener("DOMContentLoaded", function () {
     var header = document.getElementById("siteHeader");
-    var hero =
-      document.getElementById("heroBanner") ||
-      document.getElementById("productHero") ||
-      document.getElementById("contactHero");
-    var isSolidHeader = header ? header.classList.contains("hero-header--solid") : false;
     var burger = document.getElementById("heroBurger");
     var mobileMenu = document.getElementById("heroMobileMenu");
     var searchToggle = document.getElementById("heroSearchToggle");
@@ -25,17 +20,13 @@
     var wasSticky = false;
 
     function updateHeaderSticky() {
-      var passedHero = isSolidHeader
-        ? window.scrollY > 40
-        : hero
-          ? hero.getBoundingClientRect().bottom <= 0
-          : window.scrollY > 120;
+      var isScrolled = window.scrollY > 20;
 
-      if (passedHero !== wasSticky) {
-        wasSticky = passedHero;
-        header.classList.toggle("is-sticky", passedHero);
+      if (isScrolled !== wasSticky) {
+        wasSticky = isScrolled;
+        header.classList.toggle("is-sticky", isScrolled);
 
-        if (passedHero) {
+        if (isScrolled) {
           setSearchBar(false);
         }
       }
